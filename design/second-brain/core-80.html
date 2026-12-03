@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第二大腦八十面體本體</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.184.0/build/three.module.js"
+  },
+  "integrity": {
+    "https://unpkg.com/three@0.184.0/build/three.module.js": "sha384-8FCZ1eVO6it4+pbec2aDtnTrwjWXZLJRC+MAGCIPDgsYnUrl/E0A2YlF8ioMKI/J",
+    "https://unpkg.com/three@0.184.0/build/three.core.js": "sha384-dw2ooPewaEIrAgl6oFDBmmBWCE9oW9LxRGcfwZ0hLvEprzo202wXl7vCYHRlSnOT"
+  }
+}
+</script>
+<style>
+:root, :root[data-theme="dark"] {
+  --bg: #0A0C0E; --surface: #111418; --surface-2: #171B20; --line: rgba(230, 235, 238, 0.08); --line-2: rgba(230, 235, 238, 0.14);
+  --text: #E6EBEE; --muted: #8A949C; --faint: #5A636B; --pill: rgba(230, 235, 238, 0.08);
+  --blue: #AEC8FF; --amber: #F0B25A; --gold: #FFD27A; --speak: #D6E3FF; --accent: var(--blue);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #F3F5F8; --surface: #FFFFFF; --surface-2: #EBEEF3; --line: rgba(16, 24, 40, 0.08); --line-2: rgba(16, 24, 40, 0.14);
+    --text: #10151C; --muted: #5B6672; --faint: #8C96A1; --pill: rgba(16, 24, 40, 0.06);
+    --blue: #3A68D4; --amber: #B9761E; --gold: #A86F00; --speak: #3A68D4;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #F3F5F8; --surface: #FFFFFF; --surface-2: #EBEEF3; --line: rgba(16, 24, 40, 0.08); --line-2: rgba(16, 24, 40, 0.14);
+  --text: #10151C; --muted: #5B6672; --faint: #8C96A1; --pill: rgba(16, 24, 40, 0.06);
+  --blue: #3A68D4; --amber: #B9761E; --gold: #A86F00; --speak: #3A68D4;
+}
+:root[data-state="syncing"] { --accent: var(--gold); }
+:root[data-state="briefing"] { --accent: var(--speak); }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font-family: "IBM Plex Sans", "Noto Sans TC", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+body { transition: background 0.3s, color 0.3s; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 28px 24px 80px; }
+header.top { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-end; justify-content: space-between; margin-bottom: 22px; }
+.eyebrow { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: 0.22em; color: var(--muted); text-transform: uppercase; }
+h1 { font-size: 22px; font-weight: 600; margin: 6px 0 0; }
+.tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.seg { display: inline-flex; flex-wrap: wrap; padding: 3px; border-radius: 12px; background: var(--pill); gap: 2px; }
+.seg button { border: 0; background: transparent; padding: 8px 14px; border-radius: 9px; font-size: 13px; color: var(--muted); cursor: pointer; white-space: nowrap; transition: background 0.2s, color 0.2s; }
+.seg button:hover { color: var(--text); }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18); }
+.seg button.current { color: var(--accent); }
+.seg button:disabled { opacity: 0.4; cursor: not-allowed; }
+.toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); cursor: pointer; user-select: none; }
+.toggle input { accent-color: var(--blue); }
+.tool-link { font-size: 13px; color: var(--text); text-decoration: none; border: 1px solid var(--line-2); border-radius: 10px; padding: 7px 12px; }
+.tool-link:hover { background: var(--pill); }
+.studio { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: start; }
+@media (max-width: 900px) { .studio { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; }
+.stage-card { padding: 18px; }
+.stage { position: relative; width: 100%; max-width: 620px; margin: 0 auto; aspect-ratio: 1 / 1; border-radius: 16px; overflow: hidden; background: var(--bg); }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.label { position: absolute; left: 0; right: 0; bottom: 22px; text-align: center; pointer-events: none; }
+.label .en { font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: 0.32em; color: var(--accent); transition: color 0.4s; }
+.label .zh { font-size: 15px; margin-top: 6px; }
+.hint { position: absolute; top: 14px; left: 16px; font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: 0.12em; color: var(--faint); pointer-events: none; }
+.states { margin-top: 14px; display: flex; justify-content: center; }
+.side { display: grid; gap: 16px; }
+.spec { padding: 18px 20px; display: grid; gap: 10px; }
+.spec h2 { margin: 0; font-size: 16px; font-weight: 600; }
+.spec p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.spec dl { margin: 0; display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 10px 12px; font-size: 13px; }
+.spec dt { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: 0.12em; color: var(--accent); padding-top: 2px; }
+.spec dd { margin: 0; color: var(--muted); line-height: 1.6; }
+.spec dd b { color: var(--text); font-weight: 500; }
+.swatches { display: flex; flex-wrap: wrap; gap: 10px; }
+.sw { display: flex; align-items: center; gap: 8px; font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--muted); }
+.sw i { width: 18px; height: 18px; border-radius: 6px; box-shadow: 0 0 0 1px var(--line-2); }
+.rm-note { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--faint); letter-spacing: 0.04em; line-height: 1.6; }
+section.icons { margin-top: 36px; }
+.sec-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 14px; }
+.sec-h h2 { margin: 0; font-size: 17px; font-weight: 600; }
+.sec-h p { margin: 0; font-size: 13px; color: var(--muted); }
+.icon-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 760px) { .icon-grid { grid-template-columns: 1fr; } }
+.icon-card { padding: 20px; display: grid; gap: 18px; }
+.icon-card .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.icon-card .top b { font-size: 14px; font-weight: 600; }
+.dl { border: 1px solid var(--line-2); background: transparent; border-radius: 10px; padding: 7px 12px; font-size: 12.5px; cursor: pointer; color: var(--text); }
+.dl:hover { background: var(--pill); }
+.big { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.big img { width: min(100%, 300px); aspect-ratio: 1; border-radius: 22.4%; display: block; background: var(--surface-2); box-shadow: 0 0 0 1px var(--line); }
+.size { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--faint); letter-spacing: 0.08em; }
+.home { border-radius: 18px; padding: 18px 14px 14px; display: flex; justify-content: space-around; }
+.home.dark { background: #1A1F26; }
+.home.light { background: #DCE3EC; }
+.app { display: grid; justify-items: center; gap: 5px; width: 72px; }
+.app img, .app .ph { width: 60px; height: 60px; border-radius: 13.4px; display: block; }
+.home.dark .app .ph { background: #2A313A; }
+.home.light .app .ph { background: #C3CCD8; }
+.app span { font-size: 11px; }
+.home.dark .app span { color: #F1F4F7; }
+.home.light .app span { color: #1B222B; }
+.err { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--muted); font-size: 14px; }
+.note { margin-top: 24px; font-size: 12.5px; color: var(--faint); line-height: 1.8; }
+@media (max-width: 520px) { .wrap { padding: 20px 16px 60px; } .stage-card { padding: 10px; } .seg button { padding: 7px 10px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow">Burnish · Core · Geodesic 80</div>
+      <h1>第二大腦 AI 本體：八十面體</h1>
+    </div>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="配色">
+        <button data-theme-btn="dark">深色</button>
+        <button data-theme-btn="light">淺色</button>
+      </div>
+      <label class="toggle"><input type="checkbox" id="rmToggle"> 預覽減少動態效果</label>
+      <a class="tool-link" href="app.html">← 完整 App 設計稿</a>
+    </div>
+  </header>
+
+  <div class="studio">
+    <div class="card stage-card">
+      <div class="stage" id="stage">
+        <canvas></canvas>
+        <div class="hint">拖動物件旋轉</div>
+        <div class="label"><div class="en" id="en">STANDBY</div><div class="zh" id="zh">待命</div></div>
+      </div>
+      <div class="states">
+        <div class="seg" id="stateSeg" role="group" aria-label="狀態">
+          <button data-state="standby">待命</button>
+          <button data-state="thinking">思考</button>
+          <button data-state="syncing">同步大腦</button>
+          <button data-state="briefing">回應</button>
+          <button data-state="auto">自動輪播</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="card spec">
+        <h2>八十面體</h2>
+        <p>二十面體每個三角面再細分成 4 個，頂點推到球面上——介於多面體和粒子球之間，像一顆網格化的大腦，聚合前後的輪廓幾乎一致。</p>
+      </div>
+      <div class="card spec">
+        <h2>四種狀態</h2>
+        <dl>
+          <dt>STANDBY</dt><dd><b>待命</b>：只亮約 45% 粒子，球面輕微起伏、慢速旋轉、呼吸。</dd>
+          <dt>THINKING</dt><dd><b>思考</b>：轉速變快、起伏加大，每顆粒子快速抖動。</dd>
+          <dt>SYNCING</dt><dd><b>同步大腦</b>：粒子聚合成八十面體並轉到 Logo 角度，金光由下往上掃過，輕微放大、停留後散回球體。</dd>
+          <dt>BRIEFING</dt><dd><b>回應</b>：跟著說話音節脹縮，聲波環由下往上傳。</dd>
+        </dl>
+        <div class="rm-note" id="rmNote"></div>
+      </div>
+      <div class="card spec">
+        <h2>配色</h2>
+        <div class="swatches">
+          <span class="sw"><i style="background:#AEC8FF"></i>#AEC8FF 粒子</span>
+          <span class="sw"><i style="background:#F0B25A"></i>#F0B25A 記憶點</span>
+          <span class="sw"><i style="background:#FFD27A"></i>#FFD27A 同步金光</span>
+          <span class="sw"><i style="background:#1C3CA5"></i>#1C3CA5 淺色前排</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="icons">
+    <div class="sec-h">
+      <h2>App 圖示</h2>
+      <p>聚合後的八十面體以 Logo 角度渲染；下載的 PNG 是不帶圓角的正方形（iOS 會自動套上圓角）。</p>
+    </div>
+    <div class="icon-grid">
+      <div class="card icon-card">
+        <div class="top"><b>深色</b><button class="dl" data-dl="dark">下載 1024 PNG</button></div>
+        <div class="big"><img id="iconDark" alt="深色 App 圖示 1024"><span class="size">1024 × 1024 · 縮放顯示</span></div>
+        <div class="home dark">
+          <div class="app"><img id="iconDarkS" alt="深色 App 圖示 60"><span>第二大腦</span></div>
+          <div class="app"><div class="ph"></div><span>&nbsp;</span></div>
+          <div class="app"><div class="ph"></div><span>&nbsp;</span></div>
+          <div class="app"><div class="ph"></div><span>&nbsp;</span></div>
+        </div>
+        <span class="size">60 pt · 主畫面實際大小</span>
+      </div>
+      <div class="card icon-card">
+        <div class="top"><b>淺色</b><button class="dl" data-dl="light">下載 1024 PNG</button></div>
+        <div class="big"><img id="iconLight" alt="淺色 App 圖示 1024"><span class="size">1024 × 1024 · 縮放顯示</span></div>
+        <div class="home light">
+          <div class="app"><img id="iconLightS" alt="淺色 App 圖示 60"><span>第二大腦</span></div>
+          <div class="app"><div class="ph"></div><span>&nbsp;</span></div>
+          <div class="app"><div class="ph"></div><span>&nbsp;</span></div>
+          <div class="app"><div class="ph"></div><span>&nbsp;</span></div>
+        </div>
+        <span class="size">60 pt · 主畫面實際大小</span>
+      </div>
+    </div>
+    <p class="note">Three.js r184（固定版本）。粒子形變、聚合、金光掃描都在 vertex shader 運算，CPU 每幀只更新幾個 uniform；畫面不在視窗內時暫停渲染。拖動只在物件的圓形範圍內作用，其他地方照常捲動頁面。</p>
+  </section>
+</div>
+
+<script type="module">
+import { mountCore, setTheme as setCoreTheme, setReducedMotion, isReduced, renderIcon, webglAvailable, STATES } from './core3d.js';
+
+const root = document.documentElement, stage = document.getElementById('stage');
+let theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+
+if (!webglAvailable()) {
+  stage.insertAdjacentHTML('beforeend', '<div class="err">這個瀏覽器無法啟用 WebGL，看不到 3D 本體。</div>');
+} else {
+  const buttons = document.querySelectorAll('#stateSeg button');
+  const core = mountCore(stage, {
+    boost: 1, draggable: true,
+    onState(k, auto) {
+      root.dataset.state = k;
+      document.getElementById('en').textContent = STATES[k].en;
+      document.getElementById('zh').textContent = STATES[k].zh;
+      buttons.forEach(b => {
+        const s = b.dataset.state;
+        b.setAttribute('aria-pressed', String(s === 'auto' ? auto : !auto && s === k));
+        b.classList.toggle('current', auto && s === k);
+      });
+    }
+  });
+  buttons.forEach(b => b.addEventListener('click', () => b.dataset.state === 'auto' ? core.play() : core.setState(b.dataset.state, false)));
+
+  const rm = document.getElementById('rmToggle');
+  function syncReduced() {
+    const r = isReduced();
+    document.querySelector('[data-state="auto"]').disabled = r;
+    document.getElementById('rmNote').textContent = r ? '已開啟減少動態效果：改為靜止畫面，切換狀態時直接顯示該狀態的樣子；仍可拖動旋轉（無慣性）。' : '';
+    if (r && core.auto) core.setState('standby', false);
+  }
+  rm.addEventListener('change', () => { setReducedMotion(rm.checked); syncReduced(); });
+  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', syncReduced);
+  syncReduced();
+
+  // App 圖示
+  const icons = { dark: renderIcon('dark'), light: renderIcon('light') };
+  for (const t of ['dark', 'light']) {
+    const url = icons[t].toDataURL('image/png'), k = t === 'dark' ? 'Dark' : 'Light';
+    document.getElementById('icon' + k).src = url; document.getElementById('icon' + k + 'S').src = url;
+  }
+  // 在 claude.ai Artifact 裡透過 downloads 能力存檔；本機直接開啟時用一般下載連結
+  const downloads = window.claude?.use ? window.claude.use('downloads') : Promise.resolve(undefined);
+  document.querySelectorAll('[data-dl]').forEach(b => b.addEventListener('click', async () => {
+    const filename = `第二大腦-icon-geo80-${b.dataset.dl}-1024.png`, canvas = icons[b.dataset.dl];
+    const dl = await downloads;
+    if (dl) {
+      const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+      try { await dl.save({ filename, data: blob }); } catch (e) { /* 使用者取消或此檢視無法存檔 */ }
+      return;
+    }
+    if (dl === null) { b.disabled = true; b.textContent = '此檢視無法下載'; return; }
+    const a = document.createElement('a');
+    a.download = filename; a.href = canvas.toDataURL('image/png'); a.click();
+  }));
+}
+
+function setTheme(t) {
+  theme = t; root.dataset.theme = t; setCoreTheme(t);
+  document.querySelectorAll('[data-theme-btn]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeBtn === t)));
+}
+document.querySelectorAll('[data-theme-btn]').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.themeBtn)));
+setTheme(theme);
+</script>
+</body>
+</html>

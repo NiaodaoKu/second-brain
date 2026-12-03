@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>Burnish 設定（淺色）</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F5F8}
+a{color:#4E5A66}a:hover{color:#0F1720}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F5F8; color: #0F1720; font-family: 'IBM Plex Sans', 'Noto Sans TC', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="display: flex; align-items: center; gap: 4px; padding: 12px 12px 0">
+    <a href="MainLight.dc.html" aria-label="返回核心" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#4E5A66" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+    </a>
+    <h1 style="margin: 0; font-size: 20px; font-weight: 600">設定</h1>
+  </header>
+
+  <section style="margin: 16px 16px 0; display: flex; align-items: center; gap: 14px; padding: 14px; border: 1px solid #DCE2EA; border-radius: 14px">
+    <span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 50%; background: #E4EAF3; border: 1px solid #C5CED8; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 600">B</span>
+    <span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 15px; font-weight: 500">[你的名字]</span><span style="font-size: 12px; color: #4E5A66">已透過 Discord 登入</span></span>
+  </section>
+
+  <section aria-label="連結的服務" style="margin: 22px 16px 0; display: flex; flex-direction: column">
+    <span style="margin: 0 8px 6px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.24em; color: #66727E">連結的服務</span>
+    <div style="border: 1px solid #DCE2EA; border-radius: 14px; overflow: hidden">
+      <a href="#" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 14px; border-bottom: 1px solid #DCE2EA; text-decoration: none; color: #0F1720"><span style="flex: 1; font-size: 14px">Discord</span><span style="font-size: 12px; color: #1E8A57">已連結</span></a>
+      <a href="#" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 14px; border-bottom: 1px solid #DCE2EA; text-decoration: none; color: #0F1720"><span style="flex: 1; font-size: 14px">Google 行事曆</span><span style="font-size: 12px; color: #1E8A57">已連結</span></a>
+      <a href="#" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 14px; text-decoration: none; color: #0F1720"><span style="flex: 1; font-size: 14px">台科大信箱</span><span style="font-size: 12px; color: #B86E00">需要重新登入</span></a>
+    </div>
+  </section>
+
+  <section aria-label="通知" style="margin: 22px 16px 0; display: flex; flex-direction: column">
+    <span style="margin: 0 8px 6px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.24em; color: #66727E">通知</span>
+    <div style="border: 1px solid #DCE2EA; border-radius: 14px; overflow: hidden">
+      <label style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 14px; border-bottom: 1px solid #DCE2EA; cursor: pointer"><span style="flex: 1; font-size: 14px">提醒推播</span><input type="checkbox" defaultChecked="{{ true }}" style="width: 20px; height: 20px; accent-color: #3A68D4"></label>
+      <label style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 14px; border-bottom: 1px solid #DCE2EA; cursor: pointer"><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px">每日情報</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #66727E">每天 08:00</span></span><input type="checkbox" defaultChecked="{{ true }}" style="width: 20px; height: 20px; accent-color: #3A68D4"></label>
+      <label style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 14px; cursor: pointer"><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px">信件播報</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #66727E">每天 20:00</span></span><input type="checkbox" style="width: 20px; height: 20px; accent-color: #3A68D4"></label>
+    </div>
+  </section>
+
+  <section aria-label="外觀" style="margin: 22px 16px 0; display: flex; flex-direction: column">
+    <span style="margin: 0 8px 6px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.24em; color: #66727E">外觀</span>
+    <div role="group" aria-label="主題" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border: 1px solid #DCE2EA; border-radius: 14px">
+      <button type="button" aria-pressed="true" style="min-height: 40px; border: 0; border-radius: 10px; background: #E4EAF3; color: #0F1720; font-family: inherit; font-size: 13px; cursor: pointer">深色</button>
+      <button type="button" aria-pressed="false" style="min-height: 40px; border: 0; border-radius: 10px; background: transparent; color: #4E5A66; font-family: inherit; font-size: 13px; cursor: pointer">淺色</button>
+      <button type="button" aria-pressed="false" style="min-height: 40px; border: 0; border-radius: 10px; background: transparent; color: #4E5A66; font-family: inherit; font-size: 13px; cursor: pointer">跟隨系統</button>
+    </div>
+  </section>
+
+  <div style="flex: 1"></div>
+
+  <p style="margin: 0 0 28px; text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #66727E">Burnish 0.1 · PWA</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

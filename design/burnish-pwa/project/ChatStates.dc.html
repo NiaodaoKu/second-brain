@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>Burnish 對話 例外狀況</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0C0E}
+a{color:#9AA5AD}a:hover{color:#E6EBEE}
+input::placeholder{color:#7C8790}
+@keyframes bn-dot{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.bn-dot{animation:bn-dot 1.2s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.bn-dot{animation:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #0A0C0E; color: #E6EBEE; font-family: 'IBM Plex Sans', 'Noto Sans TC', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="display: flex; align-items: center; gap: 8px; padding: 12px 12px 10px; border-bottom: 1px solid #232A30">
+    <a href="Main.dc.html" aria-label="收起對話，回到核心" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#9AA5AD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+    </a>
+    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+      <sc-for list="{{points}}" as="p" hint-placeholder-count="12">
+        <circle cx="{{p.x}}" cy="{{p.y}}" r="{{p.r}}" fill="{{p.c}}" fill-opacity="{{p.o}}"/>
+      </sc-for>
+    </svg>
+    <div style="display: flex; flex-direction: column; gap: 3px">
+      <span style="font-size: 15px; font-weight: 600">Burnish</span>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.24em; color: {{accent}}">{{label}}</span>
+    </div>
+  </header>
+
+  <main style="flex: 1; padding: 14px 16px 8px; display: flex; flex-direction: column; gap: 12px; overflow: hidden">
+
+    <p style="margin: 0; align-self: flex-end; max-width: 78%; padding: 10px 14px; border-radius: 14px 14px 4px 14px; background: #1C2329; font-size: 14px; line-height: 1.55">那個…上次說的那個</p>
+
+    <div style="display: flex; flex-direction: column; gap: 8px; max-width: 92%">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: #F0B25A">聽不太懂</span>
+      <p style="margin: 0; font-size: 14px; line-height: 1.6">我不確定你想做什麼。要我幫你：</p>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap">
+        <button type="button" style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #2F3840; background: transparent; color: #E6EBEE; font-family: inherit; font-size: 12px; cursor: pointer">存成筆記</button>
+        <button type="button" style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #2F3840; background: transparent; color: #E6EBEE; font-family: inherit; font-size: 12px; cursor: pointer">設成提醒</button>
+        <button type="button" style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #2F3840; background: transparent; color: #E6EBEE; font-family: inherit; font-size: 12px; cursor: pointer">從大腦找</button>
+      </div>
+      <span style="font-size: 12px; color: #7C8790">或換個說法再說一次</span>
+    </div>
+
+    <p style="margin: 0; align-self: flex-end; max-width: 78%; padding: 10px 14px; border-radius: 14px 14px 4px 14px; background: #1C2329; font-size: 14px; line-height: 1.55">存起來：期中簡報要放系統架構圖</p>
+
+    <div role="alert" style="max-width: 92%; padding: 12px 14px; border: 1px solid #F0645A; border-radius: 12px; background: #111417; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; gap: 10px">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#F0645A" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px">沒有存成功</span><span style="font-size: 12px; line-height: 1.6; color: #9AA5AD">資料庫暫時連不上，你剛剛說的內容還保留著。</span></span>
+      </div>
+      <div style="display: flex; gap: 8px">
+        <button type="button" style="flex: 1; min-height: 36px; border-radius: 10px; border: 0; background: #AEC8FF; color: #0A0C0E; font-family: inherit; font-size: 12px; font-weight: 500; cursor: pointer">重試</button>
+        <button type="button" style="flex: 1; min-height: 36px; border-radius: 10px; border: 1px solid #2F3840; background: transparent; color: #E6EBEE; font-family: inherit; font-size: 12px; cursor: pointer">複製內容</button>
+      </div>
+    </div>
+
+    <p style="margin: 0; align-self: flex-end; max-width: 78%; padding: 10px 14px; border-radius: 14px 14px 4px 14px; background: #1C2329; font-size: 14px; line-height: 1.55">幫我整理這週學了什麼</p>
+
+    <div aria-live="polite" style="display: flex; align-items: center; gap: 10px">
+      <span aria-hidden="true" style="display: flex; gap: 4px">
+        <span class="bn-dot" style="width: 6px; height: 6px; border-radius: 50%; background: #AEC8FF"></span>
+        <span class="bn-dot" style="width: 6px; height: 6px; border-radius: 50%; background: #AEC8FF; animation-delay: 0.2s"></span>
+        <span class="bn-dot" style="width: 6px; height: 6px; border-radius: 50%; background: #AEC8FF; animation-delay: 0.4s"></span>
+      </span>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #9AA5AD">正在翻你這週的 12 則筆記…</span>
+    </div>
+  </main>
+
+  <form style="margin: 0 16px 16px; display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 6px 0 6px; border: 1px solid #AEC8FF; border-radius: 18px; background: #111417">
+    <button type="button" aria-label="拍照或傳圖片" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#9AA5AD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>
+    </button>
+    <label for="ask2" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">對 Burnish 說話</label>
+    <input id="ask2" type="text" placeholder="繼續問，或丟給它記住…" style="flex: 1; min-width: 0; background: transparent; border: 0; outline: none; color: #E6EBEE; font-size: 15px; font-family: inherit">
+    <button type="button" aria-label="送出" style="width: 44px; height: 44px; border: 0; border-radius: 14px; background: #AEC8FF; display: flex; align-items: center; justify-content: center; cursor: pointer">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0A0C0E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+    </button>
+  </form>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+// 標題列的迷你粒子球：和核心同一顆 AI，縮小後持續呼吸
+var THEME = 'dark';
+var PHASES = [
+  { label: 'LISTENING', look: 'listen' },
+  { label: 'THINKING', look: 'think' },
+  { label: 'SPEAKING', look: 'speak' }
+];
+var LOOKS = {
+  listen: { speed: 0.5, amp: 0.13, wave: 4 },
+  think: { speed: 1.6, amp: 0.05, wave: 3 },
+  speak: { speed: 0.5, amp: 0.2, wave: 9 }
+};
+var PALETTE = {
+  dark: { front: [214, 227, 255], back: [70, 92, 140], gold: [255, 210, 122], accent: ['#AEC8FF', '#FFD27A', '#D6E3FF'] },
+  light: { front: [28, 60, 165], back: [174, 200, 255], gold: [214, 140, 10], accent: ['#3A68D4', '#A86F00', '#3A68D4'] }
+};
+var N = 80, R = 15, C = 22, F = 120, TILT = -0.32, CT = Math.cos(TILT), ST = Math.sin(TILT);
+var BASE = [];
+for (var i = 0; i < N; i++) {
+  var y = 1 - (i / (N - 1)) * 2, rad = Math.sqrt(1 - y * y), th = i * 2.399963;
+  BASE.push({ x: Math.cos(th) * rad, y: y, z: Math.sin(th) * rad, theta: Math.atan2(Math.sin(th) * rad, Math.cos(th) * rad), phi: Math.acos(y) });
+}
+function lerp3(a, b, t) { return 'rgb(' + Math.round(a[0] + (b[0] - a[0]) * t) + ',' + Math.round(a[1] + (b[1] - a[1]) * t) + ',' + Math.round(a[2] + (b[2] - a[2]) * t) + ')'; }
+class Component extends DCLogic {
+  componentDidMount() {
+    this.timer = setInterval(() => this.setState({ tick: ((this.state && this.state.tick) || 0) + 1 }), 2800);
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var last = performance.now(), acc = 0;
+    var loop = (now) => {
+      var dt = Math.min((now - last) / 1000, 0.1);
+      last = now; acc += dt;
+      var v = LOOKS[this.phase().look];
+      this.speed = this.speed == null ? v.speed : this.speed + (v.speed - this.speed) * Math.min(1, dt * 4);
+      this.angle = (this.angle || 0) + dt * this.speed;
+      this.wavePhase = (this.wavePhase || 0) + dt * v.wave;
+      if (acc > 1 / 30) { acc = 0; this.setState({ frame: ((this.state && this.state.frame) || 0) + 1 }); }
+      this.raf = requestAnimationFrame(loop);
+    };
+    this.raf = requestAnimationFrame(loop);
+  }
+  componentWillUnmount() { clearInterval(this.timer); cancelAnimationFrame(this.raf); }
+  phase() { return PHASES[((this.state && this.state.tick) || 0) % PHASES.length]; }
+  renderVals() {
+    var idx = ((this.state && this.state.tick) || 0) % PHASES.length;
+    var phase = PHASES[idx], v = LOOKS[phase.look], P = PALETTE[THEME];
+    var ang = this.angle || 0, ph = this.wavePhase || 0, ca = Math.cos(ang), sa = Math.sin(ang);
+    var hot = phase.look === 'think';
+    var points = BASE.map(function (p) {
+      var k0 = 1 + v.amp * Math.sin(3 * p.theta + ph) * Math.sin(2 * p.phi + ph * 0.7);
+      var px = p.x * k0, py = p.y * k0, pz = p.z * k0;
+      var x = px * ca + pz * sa, z = -px * sa + pz * ca;
+      var yy = py * CT - z * ST; z = py * ST + z * CT;
+      var k = F / (F + z * R), depth = Math.max(0, Math.min(1, (1 - z) / 2));
+      return {
+        x: (C + x * R * k).toFixed(1), y: (C + yy * R * k).toFixed(1),
+        r: (0.5 + 0.8 * depth).toFixed(2),
+        o: (0.3 + 0.7 * depth).toFixed(2),
+        c: hot ? lerp3(P.back, P.gold, 0.4 + 0.6 * depth) : lerp3(P.back, P.front, depth)
+      };
+    });
+    return { points: points, label: phase.label, accent: P.accent[idx] };
+  }
+}
+</script>
+</body>
+</html>

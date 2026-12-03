@@ -1,0 +1,17 @@
+.core-summary { flex: none; margin: 0 16px 4px; padding: 8px 12px 4px; border: 1px solid var(--c7); border-radius: 16px; background: var(--c11); }
+.core-summary h2 { margin: 0 0 2px; color: var(--c9); font-size: 11px; font-weight: 500; letter-spacing: 0.12em; }
+.summary-row { display: flex; align-items: center; gap: 8px; min-height: 44px; color: var(--c2); text-decoration: none; font-size: 12px; }
+.summary-row + .summary-row { border-top: 1px solid var(--c7); }
+.summary-label { flex: none; color: var(--c3); }
+.summary-value { min-width: 0; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.summary-more { flex: none; color: var(--c9); font-size: 10px; }
+.summary-skeleton { flex: 1; height: 12px; margin-right: 24px; border-radius: 6px; background: var(--c4); }
+:root[data-typing] .core-summary { display: none; }
+@media (max-height: 800px) {
+  .core-screen.has-summary .core { width: 184px; height: 184px; }
+  .core-screen.has-summary .core-stage { padding-bottom: 8px; }
+}
+@media (max-height: 700px) {
+  .core-screen.has-summary .core { width: 144px; height: 144px; }
+  .core-screen.has-summary .core-stage { padding-bottom: 4px; }
+}

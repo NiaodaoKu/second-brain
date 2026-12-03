@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Export icons</title>
+<body style="background:#222;color:#eee;font:14px sans-serif">
+<p id="status">rendering…</p>
+<div id="out"></div>
+<script type="module">
+import { renderIcon } from '/src/core/core3d.js';
+
+// iOS 會自己裁圓角，所以輸出滿版方形；背景用設計稿深色主題
+const SIZES = { 'icon-192.png': 192, 'icon-512.png': 512, 'apple-touch-icon.png': 180 };
+const status = document.getElementById('status');
+try {
+  const big = renderIcon('dark', 1024);
+  for (const [name, size] of Object.entries(SIZES)) {
+    const c = document.createElement('canvas');
+    c.width = c.height = size;
+    const ctx = c.getContext('2d');
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(big, 0, 0, size, size);
+    const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+    const res = await fetch('/__export-icon?name=' + name, { method: 'POST', body: blob });
+    if (!res.ok) throw new Error(name + ' ' + res.status);
+    document.getElementById('out').append(c);
+  }
+  status.textContent = 'done';
+} catch (e) {
+  status.textContent = 'error: ' + e.message;
+}
+</script>

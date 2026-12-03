@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>Burnish 核心待命（淺色）</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F5F8}
+a{color:#4E5A66}a:hover{color:#0F1720}
+input::placeholder{color:#66727E}
+@keyframes bn-blink{50%{opacity:0}}
+.bn-blink{animation:bn-blink 1s steps(1) infinite}
+@media (prefers-reduced-motion: reduce){.bn-blink{animation:none}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #F3F5F8; color: #0F1720; font-family: 'IBM Plex Sans', 'Noto Sans TC', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="display: flex; align-items: center; justify-content: space-between; padding: 14px 24px 0">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><g stroke="#3A68D4" stroke-width="1.2" fill="none"><path d="M10 3 L4 10 L10 17 L16 10 Z"/><path d="M4 10 H16 M10 3 V17"/></g><g fill="#3A68D4"><circle cx="10" cy="3" r="2"/><circle cx="4" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/><circle cx="10" cy="17" r="2"/></g></svg>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.24em; color: #0F1720">BURNISH</span>
+      <span class="bn-blink" style="width: 6px; height: 6px; border-radius: 50%; background: #3A68D4"></span>
+    </div>
+    <a href="SettingsLight.dc.html" aria-label="設定與帳號" style="width: 44px; height: 44px; margin-right: -8px; display: flex; align-items: center; justify-content: center; text-decoration: none">
+      <span style="width: 32px; height: 32px; border-radius: 50%; background: #E4EAF3; border: 1px solid #C5CED8; color: #0F1720; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center">B</span>
+    </a>
+  </header>
+
+  <section aria-label="Agent 狀態" style="display: flex; flex-direction: column; align-items: center; padding: 6px 0 0">
+    <div aria-hidden="true" style="position: relative; width: 248px; height: 248px">
+      <div style="position: absolute; inset: 34px; border-radius: 50%; background: radial-gradient(circle, {{v.glow}} 0%, rgba(243, 245, 248, 0) 70%)"></div>
+      <div style="position: absolute; left: 14px; top: {{light.top}}; width: 220px; height: 110px; border-radius: 50%; background: radial-gradient(ellipse, rgba(255, 214, 130, 0.42) 0%, rgba(255, 214, 130, 0) 68%); filter: blur(8px); opacity: {{light.o}}"></div>
+      <svg width="248" height="248" viewBox="0 0 248 248" style="position: absolute; inset: 0">
+        <sc-for list="{{points}}" as="p" hint-placeholder-count="20">
+          <circle cx="{{p.x}}" cy="{{p.y}}" r="{{p.r}}" fill="{{p.c}}" fill-opacity="{{p.o}}"/>
+        </sc-for>
+      </svg>
+    </div>
+
+    <div style="margin-top: 6px; display: flex; flex-direction: column; align-items: center; gap: 6px">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.32em; color: {{v.accent}}">{{phase.en}}</span>
+      <span style="font-size: 18px; font-weight: 500; color: #0F1720">{{phase.zh}}</span>
+    </div>
+
+  </section>
+
+  <section style="padding: 14px 24px 0; display: flex; flex-direction: column; gap: 6px">
+    <h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.01em">早安。</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4E5A66">今天我整理好了三件你該知道的事<span class="bn-blink" style="color: #3A68D4">_</span></p>
+  </section>
+
+  <section aria-label="今日摘要" style="margin: 14px 24px 0; border-top: 1px solid #DCE2EA; display: flex; flex-direction: column">
+    <a href="ScheduleLight.dc.html" style="display: flex; align-items: center; justify-content: space-between; min-height: 46px; border-bottom: 1px solid #DCE2EA; text-decoration: none; color: #0F1720">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #B86E00; width: 64px">提醒</span>
+      <span style="flex: 1; font-size: 14px">15:00 交數位系統作業</span>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #66727E">T−6h</span>
+    </a>
+    <a href="BriefingLight.dc.html" style="display: flex; align-items: center; justify-content: space-between; min-height: 46px; border-bottom: 1px solid #DCE2EA; text-decoration: none; color: #0F1720">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #3A68D4; width: 64px">盤勢</span>
+      <span style="flex: 1; font-size: 14px">費半隔夜收漲</span>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #D2382C">▲ 1.84%</span>
+    </a>
+    <a href="ScheduleLight.dc.html" style="display: flex; align-items: center; justify-content: space-between; min-height: 46px; border-bottom: 1px solid #DCE2EA; text-decoration: none; color: #0F1720">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #3A68D4; width: 64px">信件</span>
+      <span style="flex: 1; font-size: 14px">3 封待處理，1 封高優先</span>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #66727E">NTUST</span>
+    </a>
+  </section>
+
+  <div style="flex: 1"></div>
+
+  <div role="group" aria-label="快速記錄" style="margin: 0 16px 10px; display: flex; gap: 8px">
+    <button type="button" style="flex: 1; min-height: 40px; display: flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid #DCE2EA; border-radius: 12px; background: #FFFFFF; color: #4E5A66; font-family: inherit; font-size: 12px; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>拍照</button>
+    <button type="button" style="flex: 1; min-height: 40px; display: flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid #DCE2EA; border-radius: 12px; background: #FFFFFF; color: #4E5A66; font-family: inherit; font-size: 12px; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>貼上連結</button>
+    <button type="button" style="flex: 1; min-height: 40px; display: flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid #DCE2EA; border-radius: 12px; background: #FFFFFF; color: #4E5A66; font-family: inherit; font-size: 12px; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 12h2M8 8v8M12 5v14M16 8v8M20 12h-2"/></svg>語音記錄</button>
+  </div>
+
+  <form style="margin: 0 16px 98px; display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 6px 0 16px; border: 1px solid #C5CED8; border-radius: 18px; background: #FFFFFF">
+    <label for="ask" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">對 Burnish 說話</label>
+    <input id="ask" type="text" placeholder="問 Burnish，或丟給它記住…" style="flex: 1; min-width: 0; background: transparent; border: 0; outline: none; color: #0F1720; font-size: 15px; font-family: inherit">
+    <a href="ChatLight.dc.html" aria-label="語音輸入" style="width: 44px; height: 44px; border-radius: 14px; background: #3A68D4; display: flex; align-items: center; justify-content: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+    </a>
+  </form>
+
+  <nav aria-label="主選單" style="position: absolute; left: 19px; bottom: 20px; width: 352px; height: 62px; box-sizing: border-box; padding: 0 8px; border-radius: 34px; background: rgba(255, 255, 255, 0.62); border: 1px solid rgba(255, 255, 255, 0.9); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); box-shadow: 0 10px 34px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; z-index: 5">
+    <a href="MainLight.dc.html" aria-label="核心" aria-current="page" style="justify-self: center; width: 78px; height: 48px; border-radius: 26px; display: flex; align-items: center; justify-content: center; color: #3A68D4; background: rgba(58, 104, 212, 0.1)">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l7.9 4.6v9.2L12 21.2l-7.9-4.6V7.4z"/><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3.4M12 17.8v3.4"/></svg></a>
+    <a href="BrainLight.dc.html" aria-label="大腦" style="justify-self: center; width: 78px; height: 48px; border-radius: 26px; display: flex; align-items: center; justify-content: center; color: #5E6A76">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a href="ScheduleLight.dc.html" aria-label="待辦" style="justify-self: center; width: 78px; height: 48px; border-radius: 26px; display: flex; align-items: center; justify-content: center; color: #5E6A76">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5l1.6 1.6L9 5.2M4.5 12.5l1.6 1.6L9 11.2"/><path d="M12.5 7h7M12.5 13h7M5 18.5h14.5"/></svg></a>
+    <a href="BriefingLight.dc.html" aria-label="情報" style="justify-self: center; width: 78px; height: 48px; border-radius: 26px; display: flex; align-items: center; justify-content: center; color: #5E6A76">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12h4l2.2-5.5 4.6 11 2.2-5.5h6"/></svg></a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+var PHASES = [
+  { en: 'STANDBY', zh: '待命中', look: 'idle', time: '08:12:04', text: '監看 2 個提醒，下一個 15:00' },
+  { en: 'SENSING', zh: '感知中', look: 'listen', time: '08:12:07', text: '掃描學校信箱，3 封未讀' },
+  { en: 'SYNCING', zh: '同步大腦', look: 'think', time: '08:12:10', text: '整理 128 則筆記，新增 2 個概念連結' },
+  { en: 'BRIEFING', zh: '彙整情報', look: 'speak', time: '08:12:13', text: '費半 ▲1.84%，已寫入今日情報' }
+];
+// 所有狀態都用 B5 的球面形變；同步大腦時，一道柔光帶著發亮的粒子由下往上掃過並留下金色，像升級一樣
+var LOOKS = {
+  idle: { speed: 0.2, amp: 0.035, wave: 1.2, f1: 3, f2: 2, scan: false, accent: '#3A68D4', dot: '#2F5BD3', glow: 'rgba(58, 104, 212, 0.16)' },
+  listen: { speed: 0.35, amp: 0.13, wave: 4, f1: 4, f2: 3, scan: false, accent: '#3A68D4', dot: '#2F5BD3', glow: 'rgba(58, 104, 212, 0.18)' },
+  think: { speed: 0.7, amp: 0.05, wave: 3, f1: 3, f2: 2, scan: true, accent: '#A86F00', dot: '#2F5BD3', glow: 'rgba(214, 150, 30, 0.2)' },
+  speak: { speed: 0.4, amp: 0.2, wave: 9, f1: 3, f2: 4, scan: false, accent: '#3A68D4', dot: '#4A78E8', glow: 'rgba(74, 120, 232, 0.24)' }
+};
+var GOLD = [214, 140, 10], WHITE_GOLD = [255, 176, 30];
+// 淺色版用顏色做景深：前排深海軍藍、後排淡藍，記憶點與金光也依前後深淺漸變
+var FRONT = [28, 60, 165], BACK = [174, 200, 255], MEM_FRONT = [214, 132, 0], MEM_BACK = [248, 206, 140], GOLD_FRONT = [222, 140, 0], GOLD_BACK = [252, 214, 140];
+function lerp3(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
+var SWEEP = 2.0, AFTERGLOW = 0.7;
+function mix(a, b, t) {
+  return 'rgb(' + Math.round(a[0] + (b[0] - a[0]) * t) + ',' + Math.round(a[1] + (b[1] - a[1]) * t) + ',' + Math.round(a[2] + (b[2] - a[2]) * t) + ')';
+}
+function smooth(a, b, x) { var t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
+var N = 230, R = 84, C = 124, F = 400;
+var BASE = [];
+for (var i = 0; i < N; i++) {
+  var y = 1 - (i / (N - 1)) * 2, rad = Math.sqrt(1 - y * y), th = i * 2.399963;
+  var x = Math.cos(th) * rad, z = Math.sin(th) * rad;
+  BASE.push({ x: x, y: y, z: z, theta: Math.atan2(z, x), phi: Math.acos(y), memory: i % 23 === 0 });
+}
+var TILT = -0.32, CT = Math.cos(TILT), ST = Math.sin(TILT);
+function ease(cur, target, k) { return cur == null ? target : cur + (target - cur) * k; }
+class Component extends DCLogic {
+  componentDidMount() {
+    this.timer = setInterval(() => {
+      this.setState({ tick: ((this.state && this.state.tick) || 0) + 1 });
+    }, 2800);
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;
+    var last = performance.now(), acc = 0;
+    var loop = (now) => {
+      var dt = Math.min((now - last) / 1000, 0.1);
+      last = now; acc += dt;
+      var v = LOOKS[this.phase().look], k = Math.min(1, dt * 4);
+      this.speed = ease(this.speed, v.speed, k);
+      this.amp = ease(this.amp, v.amp, k);
+      this.syncT = v.scan ? (this.syncT || 0) + dt : 0;
+      this.angle = (this.angle || 0) + dt * this.speed;
+      this.wavePhase = (this.wavePhase || 0) + dt * v.wave;
+      this.time = (this.time || 0) + dt;
+      if (acc > 1 / 30) { acc = 0; this.setState({ frame: ((this.state && this.state.frame) || 0) + 1 }); }
+      this.raf = requestAnimationFrame(loop);
+    };
+    this.raf = requestAnimationFrame(loop);
+  }
+  componentWillUnmount() {
+    clearInterval(this.timer);
+    cancelAnimationFrame(this.raf);
+  }
+  phase() {
+    var tick = (this.state && this.state.tick) || 0;
+    return PHASES[tick % PHASES.length];
+  }
+  renderVals() {
+    var phase = this.phase(), v = LOOKS[phase.look];
+    var t = this.time || 0, ang = this.angle || 0, ph = this.wavePhase || 0;
+    var amp = this.amp == null ? v.amp : this.amp;
+    var st = this.syncT || 0;
+    // 金光前緣：y=+1 是球底，掃到 y=-1 球頂；掃完後整顆短暫發金光再淡回青色，並輕輕放大一下
+    var progress = Math.min(1, st / SWEEP);
+    var front = 1.15 - 2.3 * progress;
+    var after = st > SWEEP ? Math.max(0, 1 - (st - SWEEP) / AFTERGLOW) : 1;
+    var pop = st > SWEEP && st < SWEEP + 0.5 ? 0.07 * Math.sin((st - SWEEP) / 0.5 * Math.PI) : 0;
+    var scale = R * (1 + pop);
+    var ca = Math.cos(ang), sa = Math.sin(ang);
+    var points = BASE.map(function (p) {
+      var k0 = 1 + amp * Math.sin(v.f1 * p.theta + ph) * Math.sin(v.f2 * p.phi + ph * 0.7);
+      var px = p.x * k0, py = p.y * k0, pz = p.z * k0;
+      var x = px * ca + pz * sa, z = -px * sa + pz * ca;
+      var y = py * CT - z * ST; z = py * ST + z * CT;
+      var k = F / (F + z * scale);
+      var depth = Math.max(0, Math.min(1, (1 - z) / 2));
+      var gold = 0, band = 0;
+      if (v.scan) {
+        // 不畫線：前緣那一帶的粒子本身發亮，掃過的部分留下金色
+        var d = p.y - front;
+        gold = smooth(-0.35, 0.2, d) * after;
+        band = progress < 1 ? Math.exp(-(d / 0.11) * (d / 0.11)) : 0;
+      }
+      var base = p.memory ? lerp3(MEM_BACK, MEM_FRONT, depth) : lerp3(BACK, FRONT, depth);
+      var color = mix(base, lerp3(GOLD_BACK, GOLD_FRONT, depth), Math.min(1, gold * 1.2));
+      return {
+        x: (C + x * scale * k).toFixed(1), y: (C + y * scale * k).toFixed(1),
+        r: (1.05 * ((p.memory ? 1.8 : 0.9) + 1.6 * depth + (k0 - 1) * 6 + gold * 0.6 + band * 1.6)).toFixed(2),
+        o: Math.min(1, 0.35 + 0.65 * depth + gold * 0.3 + band).toFixed(2),
+        c: band > 0.35 ? mix(GOLD, WHITE_GOLD, band) : color
+      };
+    });
+    var light = {
+      top: (C + Math.max(-1, Math.min(1, front)) * scale * CT - 55).toFixed(1) + 'px',
+      o: v.scan && progress < 1 ? (Math.sin(progress * Math.PI) * 0.9 + 0.1).toFixed(2) : '0'
+    };
+    return { phase: phase, v: v, points: points, light: light };
+  }
+}
+</script>
+</body>
+</html>

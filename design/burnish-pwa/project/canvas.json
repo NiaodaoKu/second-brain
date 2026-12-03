@@ -1,0 +1,260 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-10-22T09:00:00Z"
+  },
+  "title": "Burnish PWA 設計稿",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "01 核心 · 待命",
+      "is_interactive": true,
+      "radius": 36
+    },
+    "Chat.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "01b 核心 · 對話中",
+      "is_interactive": true,
+      "radius": 36
+    },
+    "Brain.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "02 大腦",
+      "is_interactive": true,
+      "radius": 36
+    },
+    "Note.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "02b 筆記詳情",
+      "is_interactive": true,
+      "radius": 36
+    },
+    "Schedule.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "03 待辦",
+      "is_interactive": true,
+      "radius": 36
+    },
+    "Briefing.dc.html": {
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 1000,
+      "title": "04 每日情報",
+      "is_interactive": true,
+      "radius": 36
+    },
+    "Settings.dc.html": {
+      "x": 2820,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "05 設定",
+      "is_interactive": true,
+      "radius": 36
+    },
+    "MainLight.dc.html": {
+      "x": 0,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "01 核心 · 待命 · 淺色",
+      "is_interactive": true,
+      "radius": 36
+    },
+    "ChatLight.dc.html": {
+      "x": 470,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "01b 核心 · 對話中 · 淺色",
+      "is_interactive": true,
+      "radius": 36
+    },
+    "BrainLight.dc.html": {
+      "x": 940,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "02 大腦 · 淺色",
+      "is_interactive": true,
+      "radius": 36
+    },
+    "NoteLight.dc.html": {
+      "x": 1410,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "02b 筆記詳情 · 淺色",
+      "is_interactive": true,
+      "radius": 36
+    },
+    "ScheduleLight.dc.html": {
+      "x": 1880,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "03 待辦 · 淺色",
+      "is_interactive": true,
+      "radius": 36
+    },
+    "BriefingLight.dc.html": {
+      "x": 2350,
+      "y": 1400,
+      "w": 390,
+      "h": 1000,
+      "title": "04 每日情報 · 淺色",
+      "is_interactive": true,
+      "radius": 36
+    },
+    "SettingsLight.dc.html": {
+      "x": 2820,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "05 設定 · 淺色",
+      "is_interactive": true,
+      "radius": 36
+    },
+    "BrainEmpty.dc.html": {
+      "x": 0,
+      "y": 2800,
+      "w": 390,
+      "h": 844,
+      "title": "S1 空狀態 · 大腦",
+      "is_interactive": true,
+      "radius": 36
+    },
+    "BrainEmptyLight.dc.html": {
+      "x": 470,
+      "y": 2800,
+      "w": 390,
+      "h": 844,
+      "title": "S1 空狀態 · 大腦 · 淺色",
+      "is_interactive": true,
+      "radius": 36
+    },
+    "ChatStates.dc.html": {
+      "x": 940,
+      "y": 2800,
+      "w": 390,
+      "h": 844,
+      "title": "S2 對話 · 聽不懂／出錯／載入中",
+      "is_interactive": true,
+      "radius": 36
+    },
+    "ChatStatesLight.dc.html": {
+      "x": 1410,
+      "y": 2800,
+      "w": 390,
+      "h": 844,
+      "title": "S2 對話 · 聽不懂／出錯／載入中 · 淺色",
+      "is_interactive": true,
+      "radius": 36
+    },
+    "MainOffline.dc.html": {
+      "x": 1880,
+      "y": 2800,
+      "w": 390,
+      "h": 844,
+      "title": "S3 離線 · 核心",
+      "is_interactive": true,
+      "radius": 36
+    },
+    "MainOfflineLight.dc.html": {
+      "x": 2350,
+      "y": 2800,
+      "w": 390,
+      "h": 844,
+      "title": "S3 離線 · 核心 · 淺色",
+      "is_interactive": true,
+      "radius": 36
+    },
+    "ScheduleNoPush.dc.html": {
+      "x": 2820,
+      "y": 2800,
+      "w": 390,
+      "h": 844,
+      "title": "S4 推播被關閉 · 待辦",
+      "is_interactive": true,
+      "radius": 36
+    },
+    "ScheduleNoPushLight.dc.html": {
+      "x": 3290,
+      "y": 2800,
+      "w": 390,
+      "h": 844,
+      "title": "S4 推播被關閉 · 待辦 · 淺色",
+      "is_interactive": true,
+      "radius": 36
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Chat.dc.html",
+    "Brain.dc.html",
+    "Note.dc.html",
+    "Schedule.dc.html",
+    "Briefing.dc.html",
+    "Settings.dc.html",
+    "MainLight.dc.html",
+    "ChatLight.dc.html",
+    "BrainLight.dc.html",
+    "NoteLight.dc.html",
+    "ScheduleLight.dc.html",
+    "BriefingLight.dc.html",
+    "SettingsLight.dc.html",
+    "BrainEmpty.dc.html",
+    "BrainEmptyLight.dc.html",
+    "ChatStates.dc.html",
+    "ChatStatesLight.dc.html",
+    "MainOffline.dc.html",
+    "MainOfflineLight.dc.html",
+    "ScheduleNoPush.dc.html",
+    "ScheduleNoPushLight.dc.html"
+  ],
+  "notes": {
+    "title": {
+      "x": 0,
+      "y": -260,
+      "text": "Burnish PWA — 深色模式",
+      "kind": "title1",
+      "maxW": 3210
+    },
+    "lightTitle": {
+      "x": 0,
+      "y": 1140,
+      "text": "淺色模式",
+      "kind": "title1",
+      "maxW": 3210
+    },
+    "statesTitle": {
+      "x": 0,
+      "y": 2540,
+      "text": "狀態頁",
+      "kind": "title1",
+      "maxW": 3680
+    }
+  },
+  "designSystems": []
+}

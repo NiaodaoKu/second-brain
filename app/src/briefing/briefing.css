@@ -1,0 +1,16 @@
+.briefing-notice { margin: 12px 0 0; color: var(--c6); font-size: 14px; line-height: 1.6; }
+.briefing-dates { margin: 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.briefing-dates time { font-size: 14px; color: var(--c6); }
+.briefing-dates .brain-btn { padding: 0 12px; flex-shrink: 0; }
+.briefing-content { display: flex; flex-direction: column; gap: 12px; margin: 16px; }
+.briefing-card { padding: 18px; background: var(--c11); border: 1px solid var(--c7); border-radius: 16px; overflow-wrap: anywhere; }
+.briefing-card h2 { margin: 0 0 14px; color: var(--c3); font-size: 17px; }
+.briefing-card h3 { margin: 0; color: var(--c2); font-size: 15px; font-weight: 500; line-height: 1.6; }
+.briefing-card p { margin: 6px 0 0; color: var(--c6); font-size: 14px; line-height: 1.8; }
+.briefing-card ul { margin: 0; padding-left: 20px; }
+.briefing-card li + li { margin-top: 16px; }
+.briefing-market { border-color: var(--c8); }
+.briefing-market h2 { color: var(--c8); }
+.briefing-text { white-space: pre-wrap; color: var(--c2); line-height: 1.8; font-size: 14px; }
+.briefing-sources a { display: inline-flex; align-items: center; min-height: 44px; color: var(--c3); font-size: 14px; }
+.briefing-sources a:focus-visible { outline: 2px solid var(--c3); outline-offset: 2px; }

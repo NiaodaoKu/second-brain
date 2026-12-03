@@ -1,0 +1,41 @@
+/* 在主頁面直接對話：核心一直是主角，有對話時縮小讓出空間，等待回覆時放大 */
+.core-screen .core { transition: width 0.45s ease, height 0.45s ease; }
+.core-screen.has-turns .core-stage { flex: none; padding: 0 0 4px; position: sticky; top: env(safe-area-inset-top); z-index: 1; background: var(--c1); }
+.core-screen.has-turns .core { width: 168px; height: 168px; }
+.core-screen.has-turns.busy .core { width: 208px; height: 208px; }
+.core-screen.has-turns .core-state { margin-top: 0; }
+.core-screen.has-turns .chat-list { padding-top: 20px; }
+.turn { display: flex; flex-direction: column; gap: 12px; }
+.turn-old { opacity: 0.45; }
+:root[data-typing] .nav { visibility: hidden; }
+/* 打字時收掉導覽列預留的空間，輸入框才會貼在鍵盤上方 */
+:root[data-typing] .app { padding-bottom: 12px; }
+/* 打字時核心往下貼著輸入框，鍵盤打開時畫面剛好是核心加輸入框 */
+:root[data-typing] .core-screen:not(.has-turns) .core-stage { justify-content: flex-end; padding-bottom: 8px; }
+@media (prefers-reduced-motion: reduce) { .core-screen .core { transition: none; } }
+
+/* 附件：＋按鈕、選單、預覽 */
+.core-screen .chat-form { padding-left: 6px; }
+.attach { position: relative; flex: none; }
+.attach-btn { width: 44px; height: 44px; border: 0; border-radius: 14px; background: transparent; color: var(--c6); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.attach-btn:disabled { opacity: 0.4; cursor: default; }
+.attach-btn:focus-visible, .attach-item:focus-visible, .attach-remove:focus-visible { outline: 2px solid var(--c3); outline-offset: 2px; }
+.attach-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.attach-menu { position: absolute; left: 0; bottom: 52px; z-index: 5; min-width: 132px; display: flex; flex-direction: column; padding: 6px; border: 1px solid var(--c5); border-radius: 14px; background: var(--c11); box-shadow: 0 8px 24px var(--c15); }
+.attach-item { min-height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: transparent; color: var(--c2); font-family: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.attach-item:hover { background: var(--c4); }
+.attach-preview { margin: 14px 16px 0; display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 6px 6px 6px 10px; border: 1px solid var(--c7); border-radius: 14px; background: var(--c11); font-size: 13px; }
+.attach-preview + .chat-form { margin-top: 8px; }
+.attach-preview img { width: 44px; height: 44px; object-fit: cover; border-radius: 8px; }
+.attach-file, .attach-status, .attach-error { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.attach-status { color: var(--c6); }
+.attach-error { color: var(--c10); }
+.attach-preview img + .attach-remove, .attach-file + .attach-remove { margin-left: auto; }
+.attach-remove { flex: none; width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; color: var(--c6); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.attach-preview img { flex: none; }
+.bubble-user.has-attach { display: flex; flex-direction: column; gap: 6px; }
+.bubble-thumb { max-width: 160px; max-height: 160px; border-radius: 10px; object-fit: cover; align-self: flex-start; }
+.bubble-file { font-size: 12px; color: var(--c6); }
+/* 輸入框黏在導覽列正上方（導覽列高 62px、離底 20px＋安全區），捲動對話時不會跑到導覽列底下；打字時導覽列隱藏就黏在最底 */
+.core-screen .chat-dock { position: sticky; bottom: calc(env(safe-area-inset-bottom) + 82px); z-index: 2; display: flow-root; background: var(--c1); }
+:root[data-typing] .core-screen .chat-dock { bottom: 0; }

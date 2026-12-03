@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>Burnish 大腦</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0C0E}
+a{color:#9AA5AD}a:hover{color:#E6EBEE}
+input::placeholder{color:#7C8790}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #0A0C0E; color: #E6EBEE; font-family: 'IBM Plex Sans', 'Noto Sans TC', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="padding: 24px 24px 0; display: flex; flex-direction: column; gap: 4px">
+    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.24em; color: #7C8790">MEMORY</span>
+    <h1 style="margin: 0; font-size: 26px; font-weight: 600">大腦</h1>
+  </header>
+
+  <div style="margin: 16px 16px 0; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 14px; border: 1px solid #2F3840; border-radius: 14px; background: #111417">
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#7C8790" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <label for="q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">搜尋筆記</label>
+    <input id="q" type="search" placeholder="用一句話問你的筆記" style="flex: 1; min-width: 0; background: transparent; border: 0; outline: none; color: #E6EBEE; font-size: 14px; font-family: inherit">
+  </div>
+
+  <div role="group" aria-label="依類型篩選" style="margin: 12px 16px 0; display: flex; gap: 6px">
+    <button type="button" aria-pressed="true" style="min-height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid #AEC8FF; background: #AEC8FF; color: #0A0C0E; font-family: inherit; font-size: 12px; font-weight: 500; cursor: pointer">全部</button>
+    <button type="button" aria-pressed="false" style="min-height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid #2F3840; background: transparent; color: #9AA5AD; font-family: inherit; font-size: 12px; cursor: pointer">連結</button>
+    <button type="button" aria-pressed="false" style="min-height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid #2F3840; background: transparent; color: #9AA5AD; font-family: inherit; font-size: 12px; cursor: pointer">圖片</button>
+    <button type="button" aria-pressed="false" style="min-height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid #2F3840; background: transparent; color: #9AA5AD; font-family: inherit; font-size: 12px; cursor: pointer">文字</button>
+    <button type="button" aria-pressed="false" style="min-height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid #2F3840; background: transparent; color: #9AA5AD; font-family: inherit; font-size: 12px; cursor: pointer">檔案</button>
+  </div>
+
+  <section aria-label="筆記" style="margin: 16px 16px 0; display: flex; flex-direction: column; gap: 8px">
+    <a href="Note.dc.html" style="padding: 12px 14px; border: 1px solid #232A30; border-radius: 12px; display: flex; gap: 12px; text-decoration: none; color: #E6EBEE">
+      <span aria-hidden="true" style="width: 36px; height: 36px; flex: none; border-radius: 10px; background: #1C2329; display: flex; align-items: center; justify-content: center; color: #AEC8FF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M20 16l-5-5-8 8"/></svg></span>
+      <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+        <span style="font-size: 14px">蒂卡波湖星空導覽</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #9AA5AD">暗空保護區，約翰山天文台夜間導覽需預約。</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #7C8790">旅遊 · 昨天</span>
+      </span>
+    </a>
+    <a href="Note.dc.html" style="padding: 12px 14px; border: 1px solid #232A30; border-radius: 12px; display: flex; gap: 12px; text-decoration: none; color: #E6EBEE">
+      <span aria-hidden="true" style="width: 36px; height: 36px; flex: none; border-radius: 10px; background: #1C2329; display: flex; align-items: center; justify-content: center; color: #AEC8FF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M20 16l-5-5-8 8"/></svg></span>
+      <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+        <span style="font-size: 14px">MESI 快取一致性白板筆記</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #9AA5AD">四種狀態與 snooping 的差異。</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #7C8790">學習 · 剛剛</span>
+      </span>
+    </a>
+    <a href="Note.dc.html" style="padding: 12px 14px; border: 1px solid #232A30; border-radius: 12px; display: flex; gap: 12px; text-decoration: none; color: #E6EBEE">
+      <span aria-hidden="true" style="width: 36px; height: 36px; flex: none; border-radius: 10px; background: #1C2329; display: flex; align-items: center; justify-content: center; color: #AEC8FF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span>
+      <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+        <span style="font-size: 14px">凱庫拉出海觀鯨行程比較</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #9AA5AD">Whale Watch Kaikoura，冬季抹香鯨機率最高。</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #7C8790">旅遊 · 10/18</span>
+      </span>
+    </a>
+    <a href="Note.dc.html" style="padding: 12px 14px; border: 1px solid #232A30; border-radius: 12px; display: flex; gap: 12px; text-decoration: none; color: #E6EBEE">
+      <span aria-hidden="true" style="width: 36px; height: 36px; flex: none; border-radius: 10px; background: #1C2329; display: flex; align-items: center; justify-content: center; color: #AEC8FF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 6h14M5 11h14M5 16h9"/></svg></span>
+      <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+        <span style="font-size: 14px">期末專題：PWA 接 Firestore</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #9AA5AD">Vercel 加 serverless API，和 Bot 共用資料庫。</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #7C8790">學習 · 10/15</span>
+      </span>
+    </a>
+  </section>
+
+  <div style="flex: 1; min-height: 96px"></div>
+
+  <nav aria-label="主選單" style="position: absolute; left: 19px; bottom: 20px; width: 352px; height: 62px; box-sizing: border-box; padding: 0 8px; border-radius: 34px; background: rgba(30, 35, 41, 0.56); border: 1px solid rgba(255, 255, 255, 0.09); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); box-shadow: 0 10px 34px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.07); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; z-index: 5">
+    <a href="Main.dc.html" aria-label="核心" style="justify-self: center; width: 78px; height: 48px; border-radius: 26px; display: flex; align-items: center; justify-content: center; color: #8A949C">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l7.9 4.6v9.2L12 21.2l-7.9-4.6V7.4z"/><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3.4M12 17.8v3.4"/></svg></a>
+    <a href="Brain.dc.html" aria-label="大腦" aria-current="page" style="justify-self: center; width: 78px; height: 48px; border-radius: 26px; display: flex; align-items: center; justify-content: center; color: #AEC8FF; background: rgba(203, 210, 219, 0.14)">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a href="Schedule.dc.html" aria-label="待辦" style="justify-self: center; width: 78px; height: 48px; border-radius: 26px; display: flex; align-items: center; justify-content: center; color: #8A949C">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5l1.6 1.6L9 5.2M4.5 12.5l1.6 1.6L9 11.2"/><path d="M12.5 7h7M12.5 13h7M5 18.5h14.5"/></svg></a>
+    <a href="Briefing.dc.html" aria-label="情報" style="justify-self: center; width: 78px; height: 48px; border-radius: 26px; display: flex; align-items: center; justify-content: center; color: #8A949C">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12h4l2.2-5.5 4.6 11 2.2-5.5h6"/></svg></a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

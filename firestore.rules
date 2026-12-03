@@ -1,0 +1,40 @@
+rules_version = '2';
+
+// App 前端只讀自己的資料；所有寫入走 Vercel API 或 Bot 的 Admin SDK（Admin SDK 不受規則限制）
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 只接受白名單上、用 Google 登入且 email 已驗證的帳號（與 app/api/_lib/session.js 一致）
+    function isMember() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/allowed_users/$(request.auth.token.email.lower()));
+    }
+
+    function isOwner() {
+      return isMember()
+        && get(/databases/$(database)/documents/allowed_users/$(request.auth.token.email.lower())).data.role == 'owner';
+    }
+
+    function ownsResource() {
+      return isMember() && resource.data.user_id == request.auth.uid;
+    }
+
+    match /notes/{noteId} { allow read: if ownsResource(); }
+    match /note_images/{noteId} { allow read: if ownsResource(); }
+    match /reminders/{reminderId} { allow read: if ownsResource(); }
+
+    match /users/{uid} { allow read: if isMember() && request.auth.uid == uid; }
+    match /usage/{usageId} { allow read: if isMember() && usageId.matches(request.auth.uid + '_.*'); }
+
+    match /daily_news_reports/{date} { allow read: if isMember(); }
+    match /system/heartbeat { allow read: if isMember(); }
+
+    // D15：學校信箱相關資料只有擁有者能讀
+    match /daily_email_reports/{id} { allow read: if isOwner(); }
+
+    // 其他（allowed_users、google_tokens、bot_boots、note_categories、wiki_concepts、
+    // brain_reply_sources、news_trend_signals、system/heartbeat_alert…）前端一律不可讀寫
+  }
+}

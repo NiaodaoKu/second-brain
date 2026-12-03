@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第二大腦 3D 本體</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.184.0/build/three.module.js"
+  },
+  "integrity": {
+    "https://unpkg.com/three@0.184.0/build/three.module.js": "sha384-8FCZ1eVO6it4+pbec2aDtnTrwjWXZLJRC+MAGCIPDgsYnUrl/E0A2YlF8ioMKI/J",
+    "https://unpkg.com/three@0.184.0/build/three.core.js": "sha384-dw2ooPewaEIrAgl6oFDBmmBWCE9oW9LxRGcfwZ0hLvEprzo202wXl7vCYHRlSnOT"
+  }
+}
+</script>
+<style>
+:root {
+  --bg: #0A0C0E; --surface: #111418; --surface-2: #171B20; --line: rgba(230, 235, 238, 0.08); --line-2: rgba(230, 235, 238, 0.14);
+  --text: #E6EBEE; --muted: #8A949C; --faint: #5A636B;
+  --blue: #AEC8FF; --amber: #F0B25A; --gold: #FFD27A;
+  --accent: var(--blue); --pill: rgba(230, 235, 238, 0.08);
+  --sans: "IBM Plex Sans", "Noto Sans TC", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", "Noto Sans TC", monospace;
+}
+:root[data-theme="light"] {
+  --bg: #F3F5F8; --surface: #FFFFFF; --surface-2: #EBEEF3; --line: rgba(16, 24, 40, 0.08); --line-2: rgba(16, 24, 40, 0.14);
+  --text: #10151C; --muted: #5B6672; --faint: #8C96A1;
+  --blue: #1C3CA5; --amber: #B9761E; --gold: #B97A12; --pill: rgba(16, 24, 40, 0.06);
+}
+:root[data-state="syncing"] { --accent: var(--gold); }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+body { transition: background 0.3s, color 0.3s; }
+button { font: inherit; color: inherit; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 28px 24px 80px; }
+header.top { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-end; justify-content: space-between; margin-bottom: 22px; }
+.eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; color: var(--muted); text-transform: uppercase; }
+h1 { font-size: 22px; font-weight: 600; margin: 6px 0 0; letter-spacing: 0.01em; }
+.tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.seg { display: inline-flex; padding: 3px; border-radius: 12px; background: var(--pill); gap: 2px; flex-wrap: wrap; }
+.seg button { border: 0; background: transparent; padding: 8px 13px; border-radius: 9px; font-size: 13px; color: var(--muted); cursor: pointer; white-space: nowrap; transition: background 0.2s, color 0.2s; }
+.seg button:hover { color: var(--text); }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18); }
+.seg button:disabled { opacity: 0.4; cursor: not-allowed; }
+.seg button .n { font-family: var(--mono); font-size: 11px; color: var(--faint); margin-right: 6px; }
+.toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); cursor: pointer; user-select: none; }
+.toggle input { accent-color: var(--blue); }
+.dirs { margin-bottom: 18px; }
+.dirs .seg { display: inline-flex; }
+.studio { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 28px; align-items: start; }
+@media (max-width: 1000px) { .studio { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; }
+.stage-card { padding: 18px; }
+.stage { position: relative; width: 100%; aspect-ratio: 1 / 1; max-height: 640px; margin: 0 auto; border-radius: 16px; overflow: hidden; background: var(--bg); }
+.stage canvas, .phone-orb canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hit { position: absolute; border-radius: 50%; touch-action: none; cursor: grab; }
+.hit.dragging { cursor: grabbing; }
+.label { position: absolute; left: 0; right: 0; bottom: 22px; text-align: center; pointer-events: none; }
+.label .en { font-family: var(--mono); font-size: 12px; letter-spacing: 0.32em; color: var(--accent); transition: color 0.4s; }
+.label .zh { font-size: 14px; margin-top: 6px; color: var(--text); }
+.hint { position: absolute; top: 14px; left: 16px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; color: var(--faint); pointer-events: none; }
+.states { margin-top: 14px; display: flex; justify-content: center; }
+.states .seg button.current { color: var(--accent); }
+.desc { padding: 18px 20px; margin-top: 16px; display: grid; gap: 6px; }
+.desc h2 { margin: 0; font-size: 16px; font-weight: 600; }
+.desc p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.desc .rm { font-family: var(--mono); font-size: 11px; color: var(--faint); letter-spacing: 0.06em; }
+
+/* Phone */
+.phone-col { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; justify-items: center; }
+.phone-col .cap { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--muted); }
+.phone-fit { width: 100%; display: flex; justify-content: center; }
+.phone-box { width: 390px; height: 844px; position: relative; }
+.phone { width: 390px; height: 844px; border-radius: 54px; position: absolute; left: 0; top: 0; transform-origin: top left; overflow: hidden; background: var(--bg); box-shadow: 0 0 0 1px var(--line-2), 0 0 0 9px var(--surface-2), 0 0 0 10px var(--line-2), 0 30px 60px rgba(0, 0, 0, 0.28); }
+.sb { height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 6px 34px 0; font-size: 15px; font-weight: 600; }
+.sb .island { position: absolute; left: 50%; top: 11px; width: 120px; height: 34px; margin-left: -60px; background: #000; border-radius: 20px; }
+.sb .icons { display: flex; gap: 6px; align-items: center; }
+.ptop { height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; }
+.ptop .clock { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.12em; }
+.iconbtn { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: var(--pill); border: 0; color: var(--muted); }
+.phone-orb { position: relative; width: 300px; height: 300px; margin: 0 auto; }
+.plabel { text-align: center; position: relative; }
+.plabel .en { font-family: var(--mono); font-size: 11px; letter-spacing: 0.32em; color: var(--accent); transition: color 0.4s; }
+.plabel .zh { font-size: 15px; margin-top: 5px; }
+.plabel .line { font-size: 12.5px; color: var(--muted); margin-top: 8px; min-height: 18px; }
+.today { margin: 22px 20px 0; padding: 14px 16px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); }
+.today .h { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+.today .h b { font-family: var(--mono); font-weight: 500; letter-spacing: 0.14em; font-size: 11px; }
+.row { display: flex; gap: 10px; align-items: center; padding: 8px 0; font-size: 13.5px; border-top: 1px solid var(--line); }
+.row:first-of-type { border-top: 0; }
+.row .t { font-family: var(--mono); font-size: 11.5px; color: var(--muted); width: 78px; flex: none; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); flex: none; }
+.dot.b { background: var(--blue); }
+.quick { display: flex; gap: 8px; margin: 14px 20px 0; }
+.quick span { flex: 1; height: 44px; border-radius: 14px; background: var(--pill); display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; color: var(--muted); }
+.pnav { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); height: 62px; border-radius: 34px; padding: 0 10px; display: flex; gap: 4px; align-items: center; background: rgba(23, 27, 32, 0.66); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); box-shadow: 0 0 0 1px var(--line); }
+:root[data-theme="light"] .pnav { background: rgba(255, 255, 255, 0.72); }
+.pnav i { width: 58px; height: 44px; border-radius: 22px; display: grid; place-items: center; color: var(--muted); }
+.pnav i.on { background: var(--pill); color: var(--text); }
+
+/* Icons */
+section.icons { margin-top: 36px; }
+.sec-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 14px; }
+.sec-h h2 { margin: 0; font-size: 17px; font-weight: 600; }
+.sec-h p { margin: 0; font-size: 13px; color: var(--muted); }
+.icon-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 760px) { .icon-grid { grid-template-columns: 1fr; } }
+.icon-card { padding: 20px; display: grid; gap: 18px; }
+.icon-card .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.icon-card .top b { font-size: 14px; font-weight: 600; }
+.dl { border: 1px solid var(--line-2); background: transparent; border-radius: 10px; padding: 7px 12px; font-size: 12.5px; cursor: pointer; color: var(--text); }
+.dl:hover { background: var(--pill); }
+.big { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.big img { width: min(100%, 300px); aspect-ratio: 1; border-radius: 22.4%; display: block; background: var(--surface-2); box-shadow: 0 0 0 1px var(--line); }
+.size { font-family: var(--mono); font-size: 11px; color: var(--faint); letter-spacing: 0.08em; }
+.home { border-radius: 18px; padding: 18px 14px 14px; display: flex; justify-content: space-around; }
+.home.dark { background: #1A1F26; }
+.home.light { background: #DCE3EC; }
+.app { display: grid; justify-items: center; gap: 5px; width: 72px; }
+.app img, .app .ph { width: 60px; height: 60px; border-radius: 13.4px; display: block; }
+.home.dark .app .ph { background: #2A313A; }
+.home.light .app .ph { background: #C3CCD8; }
+.app span { font-size: 11px; font-family: -apple-system, "PingFang TC", var(--sans); }
+.home.dark .app span { color: #F1F4F7; }
+.home.light .app span { color: #1B222B; }
+.note { margin-top: 24px; font-size: 12.5px; color: var(--faint); line-height: 1.8; }
+.err { padding: 40px; text-align: center; color: var(--muted); }
+@media (max-width: 520px) { .wrap { padding: 20px 16px 60px; } .stage-card { padding: 10px; } .seg button { padding: 7px 10px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow">Burnish · 3D core study</div>
+      <h1>AI 本體與 Logo 原型</h1>
+    </div>
+    <div class="tools">
+      <div class="seg" id="themeSeg" role="group" aria-label="配色">
+        <button data-theme-btn="dark">深色</button>
+        <button data-theme-btn="light">淺色</button>
+      </div>
+      <label class="toggle"><input type="checkbox" id="rmToggle"> 預覽減少動態效果</label>
+    </div>
+  </header>
+
+  <div class="dirs">
+    <div class="eyebrow" style="margin-bottom:8px">同步大腦時聚合成</div>
+    <div class="seg" id="dirSeg" role="group" aria-label="聚合形狀">
+      <button data-dir="0"><span class="n">01</span>等角立方</button>
+      <button data-dir="1"><span class="n">02</span>六角柱</button>
+      <button data-dir="2"><span class="n">03</span>六角結晶</button>
+      <button data-dir="3"><span class="n">04</span>二十面體</button>
+      <button data-dir="4"><span class="n">05</span>八十面體</button>
+      <button data-dir="5"><span class="n">06</span>一百八十面體</button>
+    </div>
+  </div>
+
+  <div class="studio">
+    <div>
+      <div class="card stage-card">
+        <div class="stage" id="stage">
+          <canvas id="stageCanvas"></canvas>
+          <div class="hint">拖動物件旋轉</div>
+          <div class="hit" id="stageHit" aria-label="拖動旋轉 3D 本體"></div>
+          <div class="label"><div class="en" data-en>STANDBY</div><div class="zh" data-zh>待命</div></div>
+        </div>
+        <div class="states">
+          <div class="seg" id="stateSeg" role="group" aria-label="狀態">
+            <button data-state="standby">待命</button>
+            <button data-state="thinking">思考</button>
+            <button data-state="syncing">同步大腦</button>
+            <button data-state="briefing">回應</button>
+            <button data-state="auto">自動輪播</button>
+          </div>
+        </div>
+      </div>
+      <div class="card desc">
+        <h2 id="descTitle"></h2>
+        <p id="descText"></p>
+        <div class="rm" id="rmNote"></div>
+      </div>
+    </div>
+
+    <div class="phone-col">
+      <div class="cap" id="phoneCap">390 × 844 · 實際大小</div>
+      <div class="phone-fit" id="phoneFit">
+        <div class="phone-box" id="phoneBox">
+          <div class="phone" id="phone">
+            <div class="sb"><span>9:41</span><div class="island"></div>
+              <span class="icons"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="26" height="12" viewBox="0 0 26 12" fill="none" aria-hidden="true"><rect x="0.5" y="0.5" width="22" height="11" rx="3.5" stroke="currentColor" opacity="0.4"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><rect x="24" y="4" width="1.6" height="4" rx="0.8" fill="currentColor" opacity="0.4"/></svg></span></div>
+            <div class="ptop"><span class="clock">THU 08:12</span>
+              <button class="iconbtn" aria-label="設定"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></button></div>
+            <div class="phone-orb" id="phoneOrb">
+              <canvas id="phoneCanvas"></canvas>
+              <div class="hit" id="phoneHit" aria-label="拖動旋轉 3D 本體"></div>
+            </div>
+            <div class="plabel"><div class="en" data-en>STANDBY</div><div class="zh" data-zh>待命</div><div class="line" id="pLine"></div></div>
+            <div class="today">
+              <div class="h"><span>今日三件事</span><b>3 ITEMS</b></div>
+              <div class="row"><span class="t">15:00</span><span class="dot"></span><span>資料結構作業提醒</span></div>
+              <div class="row"><span class="t">週四 23:59</span><span class="dot"></span><span>期中報告投影片</span></div>
+              <div class="row"><span class="t">信箱</span><span class="dot b"></span><span>學校信件 3 封未讀</span></div>
+            </div>
+            <div class="quick">
+              <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="6.5" width="18" height="13" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M9 6.5l1.2-2.5h3.6L15 6.5"/></svg>拍照</span>
+              <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>連結</span>
+              <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>語音</span>
+            </div>
+            <nav class="pnav" aria-label="導覽">
+              <i class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.5"/></svg></i>
+              <i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/></svg></i>
+              <i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 9.5h16M8.5 3v4M15.5 3v4"/></svg></i>
+              <i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12h4l2.2-5.5 4.6 11 2.2-5.5h6"/></svg></i>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="icons">
+    <div class="sec-h">
+      <h2>App 圖示</h2>
+      <p>取粒子球聚合後的立體形狀渲染成靜態圖；下載的 PNG 是不帶圓角的正方形（iOS 會自動套上圓角）。</p>
+    </div>
+    <div class="icon-grid">
+      <div class="card icon-card">
+        <div class="top"><b>深色</b><button class="dl" data-dl="dark">下載 1024 PNG</button></div>
+        <div class="big"><img id="iconDark" alt="深色 App 圖示 1024"><span class="size">1024 × 1024 · 縮放顯示</span></div>
+        <div class="home dark">
+          <div class="app"><img id="iconDarkS" alt="深色 App 圖示 60"><span>第二大腦</span></div>
+          <div class="app"><div class="ph"></div><span>&nbsp;</span></div>
+          <div class="app"><div class="ph"></div><span>&nbsp;</span></div>
+          <div class="app"><div class="ph"></div><span>&nbsp;</span></div>
+        </div>
+        <span class="size">60 pt · 主畫面實際大小</span>
+      </div>
+      <div class="card icon-card">
+        <div class="top"><b>淺色</b><button class="dl" data-dl="light">下載 1024 PNG</button></div>
+        <div class="big"><img id="iconLight" alt="淺色 App 圖示 1024"><span class="size">1024 × 1024 · 縮放顯示</span></div>
+        <div class="home light">
+          <div class="app"><img id="iconLightS" alt="淺色 App 圖示 60"><span>第二大腦</span></div>
+          <div class="app"><div class="ph"></div><span>&nbsp;</span></div>
+          <div class="app"><div class="ph"></div><span>&nbsp;</span></div>
+          <div class="app"><div class="ph"></div><span>&nbsp;</span></div>
+        </div>
+        <span class="size">60 pt · 主畫面實際大小</span>
+      </div>
+    </div>
+    <p class="note">Three.js r184（固定版本）。粒子形變、聚合、金光掃描都在 vertex shader 運算，CPU 每幀只更新幾個 uniform；畫面不在視窗內時暫停渲染。拖動只在物件的圓形範圍內作用，其他地方照常捲動頁面。</p>
+  </section>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+
+const TAU = Math.PI * 2;
+const FOV = 30, HALF = Math.tan((FOV / 2) * Math.PI / 180);
+const root = document.documentElement;
+
+/* ---------- 狀態定義 ---------- */
+const STATES = {
+  standby:  { en: 'STANDBY',  zh: '待命',     speed: 0.22, amp: 0.035, amp2: 0,    wave: 1.2, line: '監看 2 個提醒，下一個 15:00' },
+  thinking: { en: 'THINKING', zh: '思考',     speed: 0.9,  amp: 0.15,  amp2: 0.11, wave: 6.0, agitate: 1, line: '理解中：「這週有哪些截止日？」' },
+  syncing:  { en: 'SYNCING',  zh: '同步大腦', speed: 0.45, amp: 0.04,  amp2: 0,    wave: 2.5, line: '整理 128 則筆記，新增 2 個概念連結' },
+  briefing: { en: 'BRIEFING', zh: '回應',     speed: 0.25, amp: 0.025, amp2: 0,    wave: 2.0, line: '週四 23:59 要交期中報告，已加入待辦' }
+};
+const ORDER = ['standby', 'thinking', 'syncing', 'briefing'];
+// 同步大腦時間軸：聚合成立體 → 金光由下往上 → 輕微放大 → 停留 → 散回球體
+const G_IN = 1.0, SWEEP = 2.0, POP = 0.5, HOLD = 0.9, G_OUT = 1.0, SYNC_TOTAL = G_IN + SWEEP + POP + HOLD + G_OUT;
+const DUR = { standby: 3.6, thinking: 3.4, syncing: SYNC_TOTAL + 0.2, briefing: 4.2 };
+const FRONT_FROM = -1.45, FRONT_TO = 1.45;
+
+// 聚合形狀：view 是 Logo 角度下朝向觀看者的物件方向
+const SHAPES = [
+  { key: 'cube', title: '01 等角立方', view: [1, 1, 1], dist: 5.4, boost: 2.1,
+    text: '從對角線方向看立方體，外框剛好是六角形、內部是 Y 字稜線——同時是六角也是立體，縮成小圖示仍是清楚的六角輪廓，最適合當 Logo。琥珀記憶點聚在 8 個頂點。',
+    geo: () => new THREE.BoxGeometry(1.16, 1.16, 1.16) },
+  { key: 'prism', title: '02 六角柱', view: [0, 1.1, 1], dist: 5.4, boost: 2.1,
+    text: '把原本扁平的六角加厚成柱體，從斜上方看得到頂面與側面，保留六角的辨識度又有體積。',
+    geo: () => new THREE.CylinderGeometry(0.78, 0.78, 1.0, 6) },
+  { key: 'crystal', title: '03 六角結晶', view: [0.3, 0.14, 1], dist: 5.5, boost: 2.1,
+    text: '上下帶尖端的六角柱，像礦物結晶；輪廓直立，和圓形的粒子球對比最強。',
+    geo: () => new THREE.LatheGeometry([new THREE.Vector2(0, -1.0), new THREE.Vector2(0.58, -0.42), new THREE.Vector2(0.58, 0.42), new THREE.Vector2(0, 1.0)], 6, Math.PI / 6) },
+  { key: 'ico', title: '04 二十面體', view: [0.18, 0.12, 1], dist: 5.8, boost: 2.1,
+    text: '20 個三角面的多面體，邊線像互相連結的網絡，比較有「大腦連結」的意思；輪廓接近圓形，和粒子球的轉換最自然。',
+    geo: () => new THREE.IcosahedronGeometry(0.98, 0) },
+  { key: 'geo80', title: '05 八十面體', view: [0.18, 0.12, 1], dist: 5.8, boost: 1.9, fillAlpha: 0.6, edgeSize: 0.9, edgeShare: 0.6,
+    text: '二十面體每個三角面再細分成 4 個，頂點推到球面上——介於多面體和粒子球之間，像一顆網格化的大腦，聚合前後的輪廓幾乎一致。',
+    geo: () => new THREE.IcosahedronGeometry(0.98, 1) },
+  { key: 'geo180', title: '06 一百八十面體', view: [0.18, 0.12, 1], dist: 5.8, boost: 1.7,
+    text: '再細分一層的測地球，網格更密、更接近球面；縮小成圖示時看起來像一顆有結構的球，細節較多。',
+    geo: () => new THREE.IcosahedronGeometry(0.98, 2) }
+];
+
+/* ---------- 顏色與共用 uniform ---------- */
+const col = (h) => new THREE.Color(h);
+const S = {
+  uTime: { value: 0 }, uPointScale: { value: 1 }, uSizeBoost: { value: 1 }, uLight: { value: 0 },
+  uFront: { value: -9 }, uAfter: { value: 0 }, uBand: { value: 0 },
+  uAmp: { value: 0.035 }, uAmp2: { value: 0 }, uPh: { value: 0 }, uGather: { value: 0 },
+  uPulse: { value: 0 }, uAgitate: { value: 0 }, uDensity: { value: 1.06 }, uFillAlpha: { value: 0.75 }, uEdgeSize: { value: 0.68 },
+  uRadius: { value: 1.1 }, uSize: { value: 0.034 },
+  uBlue: { value: col('#AEC8FF') }, uDeep: { value: col('#1C3CA5') }, uAmber: { value: col('#F0B25A') }, uAmberDeep: { value: col('#C7832A') },
+  uGold: { value: col('#FFD27A') }, uGoldDeep: { value: col('#B97A12') }, uWhiteGold: { value: col('#FFF4D6') }
+};
+
+const VERT = /* glsl */`
+uniform float uPointScale, uSize, uSizeBoost, uLight, uFront, uAfter, uBand, uRadius, uTime;
+uniform float uAmp, uAmp2, uPh, uGather, uPulse, uAgitate, uFillAlpha, uEdgeSize, uDensity;
+uniform vec3 uBlue, uDeep, uAmber, uAmberDeep, uGold, uGoldDeep, uWhiteGold;
+attribute vec2 aAng;
+attribute vec3 aTarget;
+attribute float aMemory;
+attribute float aRand;
+attribute float aOrder;
+attribute float aFill;
+varying vec3 vColor;
+varying float vAlpha;
+void main() {
+  float k0 = 1.0 + uAmp * sin(3.0 * aAng.x + uPh) * sin(2.0 * aAng.y + uPh * 0.7)
+                 + uAmp2 * sin(4.0 * aAng.x - uPh * 1.3) * sin(3.0 * aAng.y + uPh * 0.5);
+  // 回應：整顆跟著音節脹縮，加上由下往上傳的聲波環
+  k0 += uPulse * (0.6 + 0.4 * sin(aAng.y * 6.0 + uTime * 8.0));
+  float g = smoothstep(aRand * 0.35, aRand * 0.35 + 0.65, uGather);
+  vec3 t = aTarget * (1.0 + 0.012 * sin(uTime * 2.0 + aRand * 6.2832));
+  // 思考：每顆粒子快速抖動
+  vec3 jit = vec3(sin(uTime * 11.0 + aRand * 37.0), sin(uTime * 13.0 + aRand * 53.0), sin(uTime * 9.0 + aRand * 71.0)) * 0.035 * uAgitate * (1.0 - g);
+  vec3 pos = mix(position * k0, t, g) + jit;
+
+  vec4 world = modelMatrix * vec4(pos, 1.0);
+  vec4 mv = viewMatrix * world;
+  vec4 c = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+  float depth = clamp((mv.z - c.z) / uRadius * 0.5 + 0.5, 0.0, 1.0);
+  vec3 n = normalize(mv.xyz - c.xyz + vec3(1e-5));
+  float hl = pow(max(dot(n, normalize(vec3(-0.45, 0.6, 0.66))), 0.0), 8.0);
+  // 金光：前緣以下留下金色，前緣那一帶的粒子本身發亮（不畫線）
+  float d = uFront - world.y;
+  float gold = smoothstep(-0.25, 0.3, d) * uAfter;
+  float band = exp(-(d / 0.16) * (d / 0.16)) * uBand;
+  vec3 c3;
+  if (uLight > 0.5) {
+    c3 = mix(uBlue, uDeep, smoothstep(0.1, 0.8, depth));
+    if (aMemory > 0.5) c3 = mix(uAmber, uAmberDeep, depth);
+    c3 = mix(c3, mix(uGold, uGoldDeep, depth), min(1.0, gold * 1.2));
+    c3 = mix(c3, uGold, band * 0.8);
+    c3 = mix(c3, vec3(1.0), hl * 0.5 * depth);
+    vAlpha = 0.5 + 0.5 * depth;
+  } else {
+    c3 = aMemory > 0.5 ? uAmber : uBlue;
+    c3 = mix(c3, uGold, min(1.0, gold * 1.2));
+    c3 = mix(c3, uWhiteGold, band);
+    c3 += hl * 0.2;
+    vAlpha = min(1.0, 0.12 + 0.88 * depth + gold * 0.35 + band);
+  }
+  // 面上的補充粒子只在聚合時出現
+  if (aFill > 0.5) vAlpha *= g * uFillAlpha;
+  // 待命時只顯示部分粒子（記憶點保留），聚合時全部出現
+  else if (aMemory < 0.5) vAlpha *= max(1.0 - smoothstep(uDensity - 0.06, uDensity, aOrder), g);
+  vColor = c3;
+  float s = uSize * uSizeBoost * mix(1.0, aFill > 0.5 ? 0.68 : uEdgeSize, g) * (aFill > 0.5 ? 0.72 : 1.0) * (aMemory > 0.5 ? 1.7 : 1.0) * (0.5 + 0.8 * depth) * (1.0 + gold * 0.3 + band * 1.1);
+  gl_PointSize = s * uPointScale / -mv.z;
+  gl_Position = projectionMatrix * mv;
+}
+`;
+const FRAG = /* glsl */`
+uniform float uLight;
+varying vec3 vColor;
+varying float vAlpha;
+void main() {
+  float r = length(gl_PointCoord - 0.5);
+  if (r > 0.5 || vAlpha < 0.02) discard;
+  if (uLight > 0.5) {
+    if (r > 0.42) discard;
+    gl_FragColor = vec4(vColor, vAlpha * (1.0 - smoothstep(0.34, 0.42, r)));
+  } else {
+    float a = 1.0 - smoothstep(0.0, 0.5, r);
+    float core = 1.0 - smoothstep(0.0, 0.18, r);
+    gl_FragColor = vec4(vColor + core * 0.25, min(1.0, a * a * vAlpha * 1.4));
+  }
+  #include <colorspace_fragment>
+}
+`;
+
+/* ---------- 幾何 ---------- */
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+// 立體的稜線均勻分布粒子，琥珀記憶點放在頂點（每個頂點最多 2 顆），中心留一小團核心
+function shapeTargets(geo, mem, seed) {
+  const n = mem.length, e = new THREE.EdgesGeometry(geo, 1).attributes.position.array;
+  const segs = [], verts = new Map();
+  let total = 0;
+  for (let i = 0; i < e.length; i += 6) {
+    const a = [e[i], e[i + 1], e[i + 2]], b = [e[i + 3], e[i + 4], e[i + 5]];
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+    if (len < 1e-4) continue;
+    segs.push({ a, b, len, start: total }); total += len;
+    for (const p of [a, b]) verts.set(p.map(v => v.toFixed(3)).join(','), p);
+  }
+  const vlist = [...verts.values()], r = rng(seed), out = new Float32Array(n * 3);
+  const memIdx = [], plain = [];
+  for (let i = 0; i < n; i++) (mem[i] ? memIdx : plain).push(i);
+  const onVerts = memIdx.slice(0, vlist.length * 2);
+  plain.push(...memIdx.slice(vlist.length * 2));
+  for (let i = plain.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [plain[i], plain[j]] = [plain[j], plain[i]]; }
+  const nEdge = Math.round(plain.length * 0.88);
+  let si = 0;
+  plain.forEach((idx, k) => {
+    let p;
+    if (k < nEdge) {
+      const s = (k + 0.5) / nEdge * total;
+      while (si < segs.length - 1 && segs[si].start + segs[si].len < s) si++;
+      const g = segs[si], t = (s - g.start) / g.len;
+      p = [0, 1, 2].map(j => g.a[j] + (g.b[j] - g.a[j]) * t);
+    } else {
+      const th = r() * TAU, ph = Math.acos(2 * r() - 1), rr = 0.13 * Math.cbrt(r());
+      p = [rr * Math.sin(ph) * Math.cos(th), rr * Math.cos(ph), rr * Math.sin(ph) * Math.sin(th)];
+    }
+    out.set(p, idx * 3);
+  });
+  onVerts.forEach((idx, k) => {
+    const v = vlist[k % vlist.length], j = k < vlist.length ? 0 : 0.035;
+    out.set([v[0] + (r() - 0.5) * j, v[1] + (r() - 0.5) * j, v[2] + (r() - 0.5) * j], idx * 3);
+  });
+  return out;
+}
+// 面上均勻撒點（依三角形面積加權），聚合時讓立體更飽滿
+function faceTargets(geo, n, seed) {
+  const g = geo.index ? geo.toNonIndexed() : geo, p = g.attributes.position.array, r = rng(seed);
+  const tris = [], cum = [];
+  const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), ab = new THREE.Vector3(), ac = new THREE.Vector3();
+  let total = 0;
+  for (let i = 0; i < p.length; i += 9) {
+    a.fromArray(p, i); b.fromArray(p, i + 3); c.fromArray(p, i + 6);
+    const area = ab.subVectors(b, a).cross(ac.subVectors(c, a)).length() / 2;
+    if (area < 1e-6) continue;
+    tris.push([a.clone(), b.clone(), c.clone()]); total += area; cum.push(total);
+  }
+  const out = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    const t = r() * total;
+    let lo = 0, hi = cum.length - 1;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (cum[m] < t) lo = m + 1; else hi = m; }
+    const [A, B, C] = tris[lo];
+    let u = r(), v = r();
+    if (u + v > 1) { u = 1 - u; v = 1 - v; }
+    out.set([A.x + (B.x - A.x) * u + (C.x - A.x) * v, A.y + (B.y - A.y) * u + (C.y - A.y) * v, A.z + (B.z - A.z) * u + (C.z - A.z) * v], i * 3);
+  }
+  return out;
+}
+// 沿稜線均勻排點，用來加粗稜線
+function edgePoints(geo, n) {
+  const e = new THREE.EdgesGeometry(geo, 1).attributes.position.array, segs = [];
+  let total = 0;
+  for (let i = 0; i < e.length; i += 6) {
+    const len = Math.hypot(e[i + 3] - e[i], e[i + 4] - e[i + 1], e[i + 5] - e[i + 2]);
+    if (len > 1e-4) { segs.push({ i, len, start: total }); total += len; }
+  }
+  const out = new Float32Array(n * 3);
+  let si = 0;
+  for (let k = 0; k < n; k++) {
+    const s = (k + 0.5) / n * total;
+    while (si < segs.length - 1 && segs[si].start + segs[si].len < s) si++;
+    const g = segs[si], t = (s - g.start) / g.len;
+    for (let j = 0; j < 3; j++) out[k * 3 + j] = e[g.i + j] + (e[g.i + 3 + j] - e[g.i + j]) * t;
+  }
+  return out;
+}
+// 最遠點取樣：每次挑離已選粒子最遠的點，依挑選順序給 0–1；任何前綴都均勻分布，待命時粒子才會均勻變少
+function farthestOrder(pos, n) {
+  const order = new Float32Array(n), dist = new Float32Array(n).fill(Infinity);
+  let cur = 0;
+  for (let k = 0; k < n; k++) {
+    order[cur] = k / n; dist[cur] = -1;
+    let best = -1, next = 0;
+    for (let i = 0; i < n; i++) {
+      if (dist[i] < 0) continue;
+      const dx = pos[i * 3] - pos[cur * 3], dy = pos[i * 3 + 1] - pos[cur * 3 + 1], dz = pos[i * 3 + 2] - pos[cur * 3 + 2];
+      dist[i] = Math.min(dist[i], dx * dx + dy * dy + dz * dz);
+      if (dist[i] > best) { best = dist[i]; next = i; }
+    }
+    cur = next;
+  }
+  return order;
+}
+function radialTexture(stops) {
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const g = c.getContext('2d'), grd = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  stops.forEach(([o, s]) => grd.addColorStop(o, s));
+  g.fillStyle = grd; g.fillRect(0, 0, 128, 128);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
+/* ---------- 場景 ---------- */
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#0A0C0E');
+const rootG = new THREE.Group(), userG = new THREE.Group(), tiltG = new THREE.Group(), spinG = new THREE.Group();
+scene.add(rootG); rootG.add(userG); userG.add(tiltG); tiltG.add(spinG);
+tiltG.rotation.x = 0.32;
+
+const glow = new THREE.Sprite(new THREE.SpriteMaterial({
+  map: radialTexture([[0, 'rgba(255,255,255,1)'], [0.25, 'rgba(255,255,255,0.45)'], [0.6, 'rgba(255,255,255,0.08)'], [1, 'rgba(255,255,255,0)']]),
+  blending: THREE.AdditiveBlending, depthWrite: false, transparent: true
+}));
+userG.add(glow);
+
+const shadow = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 2.8), new THREE.MeshBasicMaterial({
+  map: radialTexture([[0, 'rgba(0,0,0,1)'], [0.45, 'rgba(0,0,0,0.45)'], [1, 'rgba(0,0,0,0)']]),
+  color: '#1C2A4A', transparent: true, depthWrite: false, opacity: 0.22
+}));
+shadow.rotation.x = -Math.PI / 2; shadow.position.y = -1.42; scene.add(shadow);
+
+const N = 760;
+const sphereGeo = new THREE.BufferGeometry();
+const MEM = new Float32Array(N);
+{
+  const pos = new Float32Array(N * 3), ang = new Float32Array(N * 2), rnd = new Float32Array(N), r = rng(7);
+  for (let i = 0; i < N; i++) {
+    const y = 1 - (i / (N - 1)) * 2, rad = Math.sqrt(1 - y * y), th = i * 2.399963;
+    const x = Math.cos(th) * rad, z = Math.sin(th) * rad;
+    pos.set([x, y, z], i * 3); ang.set([Math.atan2(z, x), Math.acos(y)], i * 2);
+    MEM[i] = i % 11 === 0 ? 1 : 0; rnd[i] = r();
+  }
+  sphereGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  sphereGeo.setAttribute('aAng', new THREE.BufferAttribute(ang, 2));
+  sphereGeo.setAttribute('aMemory', new THREE.BufferAttribute(MEM, 1));
+  sphereGeo.setAttribute('aRand', new THREE.BufferAttribute(rnd, 1));
+  sphereGeo.setAttribute('aOrder', new THREE.BufferAttribute(farthestOrder(pos, N), 1));
+  sphereGeo.setAttribute('aFill', new THREE.BufferAttribute(new Float32Array(N), 1));
+}
+// 補充粒子：球體狀態時藏在球內看不見，聚合時飛到立體的各個面上
+const FN = 1400;
+const fillGeo = new THREE.BufferGeometry();
+{
+  const pos = new Float32Array(FN * 3), ang = new Float32Array(FN * 2), rnd = new Float32Array(FN), r = rng(99);
+  for (let i = 0; i < FN; i++) {
+    const th = r() * TAU, ph = Math.acos(2 * r() - 1), rr = 0.25 + 0.7 * Math.cbrt(r());
+    pos.set([rr * Math.sin(ph) * Math.cos(th), rr * Math.cos(ph), rr * Math.sin(ph) * Math.sin(th)], i * 3);
+    ang.set([th, ph], i * 2); rnd[i] = r();
+  }
+  fillGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  fillGeo.setAttribute('aAng', new THREE.BufferAttribute(ang, 2));
+  fillGeo.setAttribute('aMemory', new THREE.BufferAttribute(new Float32Array(FN), 1));
+  fillGeo.setAttribute('aRand', new THREE.BufferAttribute(rnd, 1));
+  fillGeo.setAttribute('aOrder', new THREE.BufferAttribute(new Float32Array(FN), 1));
+  fillGeo.setAttribute('aFill', new THREE.BufferAttribute(new Float32Array(FN).fill(1), 1));
+}
+const TARGETS = SHAPES.map((s, i) => shapeTargets(s.geo(), MEM, 11 + i));
+const targetAttr = new THREE.BufferAttribute(TARGETS[0].slice(), 3);
+sphereGeo.setAttribute('aTarget', targetAttr);
+const pointMat = new THREE.ShaderMaterial({ uniforms: S, vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+const particles = new THREE.Points(sphereGeo, pointMat); particles.name = 'particle-sphere';
+spinG.add(particles);
+// edgeShare：補充粒子中放到稜線上的比例（八十面體需要更明顯的稜線）
+const FILL_TARGETS = SHAPES.map((s, i) => {
+  const ne = Math.round(FN * (s.edgeShare || 0)), out = new Float32Array(FN * 3);
+  out.set(faceTargets(s.geo(), FN - ne, 51 + i));
+  if (ne) out.set(edgePoints(s.geo(), ne), (FN - ne) * 3);
+  return out;
+});
+const fillTargetAttr = new THREE.BufferAttribute(FILL_TARGETS[0].slice(), 3);
+fillGeo.setAttribute('aTarget', fillTargetAttr);
+const fillPoints = new THREE.Points(fillGeo, pointMat); fillPoints.name = 'shape-faces';
+spinG.add(fillPoints);
+
+// Logo 角度：把形狀的 view 方向轉到正對相機
+const tiltInv = new THREE.Quaternion().setFromEuler(tiltG.rotation).invert();
+function logoQuat(shape, camera, look) {
+  const mo = new THREE.Matrix4().lookAt(new THREE.Vector3(...shape.view).normalize(), new THREE.Vector3(), new THREE.Vector3(0, 1, 0));
+  const camDir = camera.position.clone().sub(look).normalize();
+  const mw = new THREE.Matrix4().lookAt(camDir, new THREE.Vector3(), new THREE.Vector3(0, 1, 0));
+  const q = new THREE.Quaternion().setFromRotationMatrix(mw.multiply(mo.invert()));
+  return q.multiply(tiltInv);
+}
+
+/* ---------- 兩個視圖：展示台、手機 ---------- */
+const LOOK = new THREE.Vector3(0, -0.1, 0);
+function makeView(canvas, boost) {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 50);
+  camera.position.set(0, 0.85, 6.1); camera.lookAt(LOOK);
+  return { renderer, camera, canvas, boost, visible: true };
+}
+let views;
+try {
+  views = [makeView(document.getElementById('stageCanvas'), 1), makeView(document.getElementById('phoneCanvas'), 1.3)];
+} catch (e) {
+  document.getElementById('stage').innerHTML = '<div class="err">這個瀏覽器無法啟用 WebGL。</div>';
+  throw e;
+}
+const hits = [document.getElementById('stageHit'), document.getElementById('phoneHit')];
+const tmpV2 = new THREE.Vector2(), tmpV3 = new THREE.Vector3();
+function resizeView(v, hit) {
+  const w = v.canvas.clientWidth, h = v.canvas.clientHeight;
+  if (!w || !h) return;
+  v.renderer.setSize(w, h, false);
+  v.camera.aspect = w / h; v.camera.updateProjectionMatrix();
+  // 拖動熱區：物件投影到畫面上的圓
+  tmpV3.set(0, 0, 0).project(v.camera);
+  const cx = (tmpV3.x + 1) / 2 * w, cy = (1 - tmpV3.y) / 2 * h;
+  const rPx = 1.3 / (v.camera.position.length() * HALF) * h / 2;
+  Object.assign(hit.style, { left: cx - rPx + 'px', top: cy - rPx + 'px', width: rPx * 2 + 'px', height: rPx * 2 + 'px' });
+}
+function renderAll() {
+  for (const v of views) {
+    if (!v.visible) continue;
+    S.uPointScale.value = v.renderer.getDrawingBufferSize(tmpV2).y / (2 * HALF);
+    S.uSizeBoost.value = v.boost;
+    v.renderer.render(scene, v.camera);
+  }
+}
+
+/* ---------- 狀態機 ---------- */
+let shapeIdx = 0, theme = 'dark', auto = true, cur = 'standby', stateT = 0, T = 0;
+let reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, forcedReduced = false;
+let stageLogoQ = new THREE.Quaternion();
+const E = { speed: 0.22, amp: 0.035, amp2: 0, pulse: 0, agitate: 0, density: 0.45, wave: 1.2, ph: 0, angle: 0.4, gather: 0, front: -9, after: 0, band: 0, pop: 0, speak: 0, glow: 0.5, breathe: 1 };
+
+const ease = (x) => x * x * (3 - 2 * x);
+const clamp01 = (x) => Math.max(0, Math.min(1, x));
+function syncAt(t) {
+  const outAt = G_IN + SWEEP + POP + HOLD;
+  const gather = t < G_IN ? ease(t / G_IN) : t < outAt ? 1 : 1 - ease(clamp01((t - outAt) / G_OUT));
+  const p = clamp01((t - G_IN) / SWEEP);
+  const front = t < G_IN ? -9 : FRONT_FROM + (FRONT_TO - FRONT_FROM) * p;
+  const band = t > G_IN && t < G_IN + SWEEP ? Math.pow(Math.sin(p * Math.PI), 0.3) : 0;
+  const after = t < G_IN + SWEEP ? 1 : Math.max(0, 1 - (t - G_IN - SWEEP) / (POP + HOLD + G_OUT));
+  const pop = t > G_IN + SWEEP && t < G_IN + SWEEP + POP ? 0.07 * Math.sin((t - G_IN - SWEEP) / POP * Math.PI) : 0;
+  return { gather, front, band, after, pop };
+}
+// 說話節奏：每秒約 4 個音節，句子之間有停頓
+function speechEnv(t) {
+  const phrase = t % 3.1;
+  if (phrase > 2.4) return 0;
+  const fade = Math.min(1, phrase / 0.15, (2.4 - phrase) / 0.2);
+  const syl = Math.pow(Math.abs(Math.sin(t * Math.PI * 2.2 + Math.sin(t * 1.3) * 1.4)), 1.6);
+  return fade * syl * (0.65 + 0.35 * Math.sin(t * 0.9 + 1));
+}
+
+function step(dt) {
+  T += dt; stateT += dt;
+  if (auto && stateT > DUR[cur]) setState(ORDER[(ORDER.indexOf(cur) + 1) % ORDER.length], true);
+  if (!auto && cur === 'syncing' && stateT > SYNC_TOTAL + 1.2) stateT = 0;
+  const st = STATES[cur], k = 1 - Math.exp(-dt * 3.5), kf = 1 - Math.exp(-dt * 12);
+  E.speak += ((cur === 'briefing' ? speechEnv(T) : 0) - E.speak) * kf;
+  E.speed += (st.speed - E.speed) * k;
+  E.amp += (st.amp - E.amp) * k;
+  E.pulse += ((cur === 'briefing' ? 0.11 * E.speak : 0) - E.pulse) * kf;
+  E.agitate += ((st.agitate || 0) - E.agitate) * k;
+  E.density += ((cur === 'standby' ? 0.45 : 1.06) - E.density) * k;
+  E.amp2 += (st.amp2 - E.amp2) * k;
+  E.wave += (st.wave - E.wave) * k;
+  E.ph += dt * E.wave;
+  const s = cur === 'syncing' ? syncAt(stateT) : null;
+  E.gather = s ? s.gather : E.gather + (0 - E.gather) * k;
+  E.after = s ? s.after : E.after + (0 - E.after) * k;
+  E.front = s ? s.front : E.front; E.band = s ? s.band : 0; E.pop = s ? s.pop : 0;
+  const glowT = cur === 'standby' ? 0.45 + 0.06 * Math.sin(T * 1.6) : cur === 'thinking' ? 0.62 + 0.14 * Math.sin(E.ph) : cur === 'syncing' ? 0.6 + 0.45 * E.after : 0.45 + 0.5 * E.speak;
+  E.glow += (glowT - E.glow) * (cur === 'briefing' ? kf : k);
+  E.breathe += ((cur === 'standby' ? 1 : 0.4) - E.breathe) * k;
+  E.angle += dt * E.speed * (1 - E.gather * 0.9);
+  // 聚合時轉到 Logo 角度
+  if (E.gather > 0.01 && !drag.active) {
+    const a = Math.min(1, dt * 4 * E.gather);
+    E.angle += (Math.round(E.angle / TAU) * TAU - E.angle) * a;
+    userG.quaternion.slerp(stageLogoQ, a);
+    drag.vx = drag.vy = 0;
+  }
+  if (!drag.active && (Math.abs(drag.vx) + Math.abs(drag.vy) > 1e-4)) {
+    rotateBy(drag.vx * dt, drag.vy * dt);
+    const damp = Math.exp(-dt * 2.4); drag.vx *= damp; drag.vy *= damp;
+  }
+  apply();
+}
+function apply() {
+  S.uTime.value = T; S.uAmp.value = E.amp; S.uAmp2.value = E.amp2; S.uPh.value = E.ph;
+  S.uPulse.value = E.pulse; S.uAgitate.value = E.agitate; S.uDensity.value = E.density;
+  S.uGather.value = E.gather; S.uFront.value = E.front; S.uAfter.value = E.after; S.uBand.value = E.band;
+  spinG.rotation.y = E.angle;
+  rootG.scale.setScalar((1 + E.pop) * (1 + 0.016 * E.breathe * Math.sin(T * 1.6)));
+  const goldMix = E.after * (E.front > -1.5 ? clamp01((E.front - FRONT_FROM) / (FRONT_TO - FRONT_FROM)) : 0);
+  glow.scale.setScalar(2.6 * (0.9 + 0.25 * E.glow) * (1 - 0.3 * E.gather));
+  if (theme === 'dark') {
+    glow.material.color.copy(S.uBlue.value).lerp(S.uGold.value, goldMix);
+    glow.material.opacity = 0.18 + 0.32 * E.glow;
+  } else {
+    glow.material.color.copy(S.uDeep.value).lerp(S.uGoldDeep.value, goldMix);
+    glow.material.opacity = 0.05 + 0.08 * E.glow;
+  }
+  shadow.scale.setScalar(1 - E.gather * 0.12 + E.pop * 1.5);
+}
+// 減少動態效果：每個狀態一張靜止畫面；同步大腦顯示聚合後的 Logo 角度
+function applyStatic() {
+  const st = STATES[cur];
+  Object.assign(E, { amp: st.amp, amp2: st.amp2, pulse: cur === 'briefing' ? 0.07 : 0, agitate: st.agitate || 0, density: cur === 'standby' ? 0.45 : 1.06, ph: 0.9, speak: 0, gather: 0, front: -9, after: 0, band: 0, pop: 0, breathe: 0, angle: 0.4 });
+  E.glow = { standby: 0.45, thinking: 0.65, syncing: 0.95, briefing: 0.75 }[cur];
+  if (cur === 'syncing') { Object.assign(E, { gather: 1, front: 9, after: 1, angle: 0 }); userG.quaternion.copy(stageLogoQ); }
+  apply();
+}
+
+/* ---------- 拖動：只在物件範圍內，放開後有慣性 ---------- */
+const drag = { active: false, vx: 0, vy: 0, lx: 0, ly: 0, lt: 0, el: null };
+const qa = new THREE.Quaternion(), AX = new THREE.Vector3(1, 0, 0), AY = new THREE.Vector3(0, 1, 0);
+function rotateBy(ay, ax) {
+  userG.quaternion.premultiply(qa.setFromAxisAngle(AY, ay));
+  userG.quaternion.premultiply(qa.setFromAxisAngle(AX, ax));
+}
+hits.forEach((hit, i) => {
+  hit.addEventListener('pointerdown', (e) => {
+    hit.setPointerCapture(e.pointerId); hit.classList.add('dragging');
+    Object.assign(drag, { active: true, vx: 0, vy: 0, lx: e.clientX, ly: e.clientY, lt: performance.now(), el: views[i].canvas });
+  });
+  hit.addEventListener('pointermove', (e) => {
+    if (!drag.active) return;
+    const now = performance.now(), dt = Math.max(1, now - drag.lt) / 1000;
+    const per = 4.2 / drag.el.getBoundingClientRect().height;
+    const ay = (e.clientX - drag.lx) * per, ax = (e.clientY - drag.ly) * per;
+    rotateBy(ay, ax);
+    drag.vx = drag.vx * 0.6 + (ay / dt) * 0.4; drag.vy = drag.vy * 0.6 + (ax / dt) * 0.4;
+    drag.lx = e.clientX; drag.ly = e.clientY; drag.lt = now;
+    if (isReduced()) { drag.vx = drag.vy = 0; renderAll(); }
+  });
+  const end = () => {
+    if (!drag.active) return;
+    drag.active = false; hit.classList.remove('dragging');
+    if (performance.now() - drag.lt > 80 || isReduced()) drag.vx = drag.vy = 0;
+  };
+  hit.addEventListener('pointerup', end); hit.addEventListener('pointercancel', end);
+});
+
+/* ---------- UI ---------- */
+const isReduced = () => reduced || forcedReduced;
+function setState(k, fromAuto) {
+  cur = k; stateT = 0;
+  if (!fromAuto) auto = false;
+  root.dataset.state = k;
+  document.querySelectorAll('[data-en]').forEach(n => n.textContent = STATES[k].en);
+  document.querySelectorAll('[data-zh]').forEach(n => n.textContent = STATES[k].zh);
+  document.getElementById('pLine').textContent = STATES[k].line;
+  document.querySelectorAll('#stateSeg button').forEach(b => {
+    const s = b.dataset.state;
+    b.setAttribute('aria-pressed', String(s === 'auto' ? auto : !auto && s === k));
+    b.classList.toggle('current', auto && s === k);
+  });
+  if (isReduced()) { applyStatic(); renderAll(); }
+}
+function applyTheme(t) {
+  theme = t;
+  const light = t === 'light';
+  S.uLight.value = light ? 1 : 0;
+  scene.background.set(light ? '#F3F5F8' : '#0A0C0E');
+  pointMat.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
+  pointMat.depthWrite = light;
+  glow.material.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
+  shadow.visible = light;
+}
+function setTheme(t) {
+  applyTheme(t);
+  root.dataset.theme = t;
+  document.querySelectorAll('[data-theme-btn]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeBtn === t)));
+  if (isReduced()) { applyStatic(); renderAll(); }
+}
+function setShape(i, play) {
+  shapeIdx = i;
+  targetAttr.array.set(TARGETS[i]); targetAttr.needsUpdate = true;
+  S.uFillAlpha.value = SHAPES[i].fillAlpha ?? 0.75; S.uEdgeSize.value = SHAPES[i].edgeSize ?? 0.68;
+  fillTargetAttr.array.set(FILL_TARGETS[i]); fillTargetAttr.needsUpdate = true;
+  stageLogoQ = logoQuat(SHAPES[i], views[0].camera, LOOK);
+  document.querySelectorAll('#dirSeg button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.dir === i)));
+  document.getElementById('descTitle').textContent = SHAPES[i].title;
+  document.getElementById('descText').textContent = SHAPES[i].text;
+  // 手動切換形狀時直接播一次同步大腦，看得到聚合結果
+  if (play && !auto) setState('syncing', false);
+  if (isReduced()) { applyStatic(); renderAll(); }
+  clearTimeout(setShape.t); setShape.t = setTimeout(makeIcons, 60);
+}
+document.querySelectorAll('#dirSeg button').forEach(b => b.addEventListener('click', () => setShape(+b.dataset.dir, true)));
+document.querySelectorAll('[data-theme-btn]').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.themeBtn)));
+document.querySelectorAll('#stateSeg button').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.state === 'auto') { auto = true; setState('standby', true); } else setState(b.dataset.state, false);
+}));
+
+/* ---------- App 圖示：聚合後的立體，以 Logo 角度渲染 ---------- */
+const icons = {};
+function makeIcons() {
+  const shape = SHAPES[shapeIdx], size = 1024;
+  let ir;
+  try { ir = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); } catch (e) { return; }
+  ir.setPixelRatio(1); ir.setSize(size, size, false);
+  const cam = new THREE.PerspectiveCamera(FOV, 1, 0.1, 50), look = new THREE.Vector3(0, -0.06, 0);
+  cam.position.set(0, 0.45, shape.dist); cam.lookAt(look);
+  const saved = { q: userG.quaternion.clone(), E: { ...E }, theme };
+  for (const t of ['dark', 'light']) {
+    applyTheme(t);
+    userG.quaternion.copy(logoQuat(shape, cam, look));
+    Object.assign(E, { amp: 0.03, amp2: 0, ph: 0.9, gather: 1, front: -9, after: 0, band: 0, pop: 0, breathe: 0, glow: 0.8, angle: 0 });
+    apply();
+    S.uPointScale.value = size / (2 * HALF); S.uSizeBoost.value = shape.boost;
+    ir.render(scene, cam);
+    const c = document.createElement('canvas'); c.width = c.height = size;
+    c.getContext('2d').drawImage(ir.domElement, 0, 0);
+    icons[t] = c;
+  }
+  userG.quaternion.copy(saved.q); Object.assign(E, saved.E); applyTheme(saved.theme); apply();
+  ir.dispose(); ir.forceContextLoss();
+  const dark = icons.dark.toDataURL('image/png'), light = icons.light.toDataURL('image/png');
+  document.getElementById('iconDark').src = dark; document.getElementById('iconDarkS').src = dark;
+  document.getElementById('iconLight').src = light; document.getElementById('iconLightS').src = light;
+  if (isReduced()) renderAll();
+}
+document.querySelectorAll('[data-dl]').forEach(b => b.addEventListener('click', () => {
+  const t = b.dataset.dl; if (!icons[t]) return;
+  const a = document.createElement('a');
+  a.download = `第二大腦-icon-${SHAPES[shapeIdx].key}-${t}-1024.png`;
+  a.href = icons[t].toDataURL('image/png'); a.click();
+}));
+
+/* ---------- 尺寸、可見度、迴圈 ---------- */
+const phone = document.getElementById('phone'), phoneBox = document.getElementById('phoneBox'), phoneFit = document.getElementById('phoneFit');
+function fitPhone() {
+  const s = Math.min(1, phoneFit.clientWidth / 390);
+  phone.style.transform = `scale(${s})`;
+  phoneBox.style.width = 390 * s + 'px'; phoneBox.style.height = 844 * s + 'px';
+  document.getElementById('phoneCap').textContent = s < 1 ? `390 × 844 · 縮放 ${Math.round(s * 100)}%` : '390 × 844 · 實際大小';
+}
+const ro = new ResizeObserver(() => { fitPhone(); views.forEach((v, i) => resizeView(v, hits[i])); renderAll(); });
+ro.observe(document.getElementById('stage')); ro.observe(phoneFit);
+const io = new IntersectionObserver((ents) => ents.forEach(en => {
+  const v = views.find(v => v.canvas === en.target); if (v) v.visible = en.isIntersecting;
+}));
+views.forEach(v => io.observe(v.canvas));
+
+let raf = 0, last = 0;
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, 0.1); last = now;
+  step(dt); renderAll();
+  raf = requestAnimationFrame(frame);
+}
+function startLoop() {
+  cancelAnimationFrame(raf);
+  const r = isReduced();
+  document.querySelector('[data-state="auto"]').disabled = r;
+  document.getElementById('rmNote').textContent = r ? '已開啟減少動態效果：改為靜止畫面，切換狀態時直接顯示該狀態的樣子；仍可拖動旋轉（無慣性）。' : '';
+  if (r) { if (auto) { auto = false; setState('standby', false); } applyStatic(); renderAll(); }
+  else { last = performance.now(); raf = requestAnimationFrame(frame); }
+}
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (e) => { reduced = e.matches; startLoop(); });
+document.getElementById('rmToggle').addEventListener('change', (e) => { forcedReduced = e.target.checked; startLoop(); });
+
+setTheme(matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+fitPhone(); views.forEach((v, i) => resizeView(v, hits[i]));
+setShape(0, false);
+setState('standby', true);
+startLoop();
+window.__burnish3d = { E, S, views, setState, setShape, setTheme, step: (dt) => { step(dt); renderAll(); } };
+</script>
+</body>
+</html>

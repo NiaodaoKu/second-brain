@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>Burnish 核心 對話中</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0C0E}
+a{color:#9AA5AD}a:hover{color:#E6EBEE}
+input::placeholder{color:#7C8790}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #0A0C0E; color: #E6EBEE; font-family: 'IBM Plex Sans', 'Noto Sans TC', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="display: flex; align-items: center; gap: 8px; padding: 12px 12px 10px; border-bottom: 1px solid #232A30">
+    <a href="Main.dc.html" aria-label="收起對話，回到核心" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#9AA5AD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+    </a>
+    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+      <sc-for list="{{points}}" as="p" hint-placeholder-count="12">
+        <circle cx="{{p.x}}" cy="{{p.y}}" r="{{p.r}}" fill="{{p.c}}" fill-opacity="{{p.o}}"/>
+      </sc-for>
+    </svg>
+    <div style="display: flex; flex-direction: column; gap: 3px">
+      <span style="font-size: 15px; font-weight: 600">Burnish</span>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.24em; color: {{accent}}">{{label}}</span>
+    </div>
+  </header>
+
+  <main style="flex: 1; padding: 14px 16px 8px; display: flex; flex-direction: column; gap: 12px; overflow: hidden">
+
+    <p style="margin: 0; align-self: flex-end; max-width: 78%; padding: 10px 14px; border-radius: 14px 14px 4px 14px; background: #1C2329; font-size: 14px; line-height: 1.55">明天下午三點提醒我交數位系統作業</p>
+
+    <div style="display: flex; flex-direction: column; gap: 8px; max-width: 92%">
+      <p style="margin: 0; font-size: 14px; line-height: 1.6">好，明天 15:00 提醒你。</p>
+      <div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: #111417; border: 1px solid #232A30">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#F0B25A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 13px">交數位系統作業</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #9AA5AD">10/23 週五 15:00</span>
+        </div>
+        <a href="Schedule.dc.html" style="min-height: 36px; padding: 0 12px; display: flex; align-items: center; border-radius: 10px; border: 1px solid #2F3840; color: #E6EBEE; font-size: 12px; text-decoration: none">查看</a>
+      </div>
+      <details open="open" style="border: 1px solid #232A30; border-radius: 12px; padding: 8px 12px; font-family: 'IBM Plex Mono', monospace; font-size: 11px">
+        <summary style="cursor: pointer; color: #7C8790; letter-spacing: 0.08em">處理軌跡 · 3 步</summary>
+        <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 8px">
+          <div style="display: flex; gap: 10px"><span style="color: #7C8790">01</span><span style="color: #9AA5AD; width: 34px">意圖</span><span style="flex: 1">SET_REMINDER</span><span style="color: #AEC8FF">0.96</span></div>
+          <div style="display: flex; gap: 10px"><span style="color: #7C8790">02</span><span style="color: #9AA5AD; width: 34px">時間</span><span style="flex: 1">10/23 15:00</span><span style="color: #AEC8FF">OK</span></div>
+          <div style="display: flex; gap: 10px"><span style="color: #7C8790">03</span><span style="color: #9AA5AD; width: 34px">寫入</span><span style="flex: 1">reminders/</span><span style="color: #AEC8FF">OK</span></div>
+        </div>
+      </details>
+    </div>
+
+    <div style="align-self: flex-end; max-width: 70%; display: flex; flex-direction: column; gap: 6px; align-items: flex-end">
+      <div role="img" aria-label="使用者傳送的白板照片" style="width: 168px; height: 104px; border-radius: 12px; background: repeating-linear-gradient(135deg, #111417 0 8px, #0E1114 8px 16px); border: 1px solid #2F3840; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: #7C8790">[白板照片]</div>
+      <p style="margin: 0; padding: 10px 14px; border-radius: 14px 14px 4px 14px; background: #1C2329; font-size: 14px">存起來</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px; max-width: 92%">
+      <p style="margin: 0; font-size: 14px; line-height: 1.6">已存進「學習」：MESI 快取一致性的白板筆記。</p>
+      <div style="display: flex; gap: 8px">
+        <a href="Note.dc.html" style="min-height: 36px; padding: 0 12px; display: flex; align-items: center; border-radius: 999px; border: 1px solid #2F3840; color: #AEC8FF; font-size: 12px; text-decoration: none">查看筆記</a>
+        <button type="button" style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #2F3840; background: transparent; color: #9AA5AD; font-family: inherit; font-size: 12px; cursor: pointer">復原</button>
+      </div>
+    </div>
+
+    <p style="margin: 0; align-self: flex-end; max-width: 78%; padding: 10px 14px; border-radius: 14px 14px 4px 14px; background: #1C2329; font-size: 14px; line-height: 1.55">冰島極光什麼時候去最好？</p>
+
+    <div style="display: flex; flex-direction: column; gap: 8px; max-width: 92%">
+      <p style="margin: 0; font-size: 14px; line-height: 1.6">你的大腦裡還沒有冰島的筆記。</p>
+      <div style="display: flex; gap: 8px">
+        <button type="button" style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #2F3840; background: transparent; color: #9AA5AD; font-family: inherit; font-size: 12px; cursor: pointer">換個問法</button>
+      </div>
+    </div>
+  </main>
+
+  <form style="margin: 0 16px 16px; display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 6px 0 6px; border: 1px solid #AEC8FF; border-radius: 18px; background: #111417">
+    <button type="button" aria-label="拍照或傳圖片" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#9AA5AD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>
+    </button>
+    <label for="ask2" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">對 Burnish 說話</label>
+    <input id="ask2" type="text" placeholder="繼續問，或丟給它記住…" style="flex: 1; min-width: 0; background: transparent; border: 0; outline: none; color: #E6EBEE; font-size: 15px; font-family: inherit">
+    <button type="button" aria-label="送出" style="width: 44px; height: 44px; border: 0; border-radius: 14px; background: #AEC8FF; display: flex; align-items: center; justify-content: center; cursor: pointer">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0A0C0E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+    </button>
+  </form>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+// 標題列的迷你粒子球：和核心同一顆 AI，縮小後持續呼吸
+var THEME = 'dark';
+var PHASES = [
+  { label: 'LISTENING', look: 'listen' },
+  { label: 'THINKING', look: 'think' },
+  { label: 'SPEAKING', look: 'speak' }
+];
+var LOOKS = {
+  listen: { speed: 0.5, amp: 0.13, wave: 4 },
+  think: { speed: 1.6, amp: 0.05, wave: 3 },
+  speak: { speed: 0.5, amp: 0.2, wave: 9 }
+};
+var PALETTE = {
+  dark: { front: [214, 227, 255], back: [70, 92, 140], gold: [255, 210, 122], accent: ['#AEC8FF', '#FFD27A', '#D6E3FF'] },
+  light: { front: [28, 60, 165], back: [174, 200, 255], gold: [214, 140, 10], accent: ['#3A68D4', '#A86F00', '#3A68D4'] }
+};
+var N = 80, R = 15, C = 22, F = 120, TILT = -0.32, CT = Math.cos(TILT), ST = Math.sin(TILT);
+var BASE = [];
+for (var i = 0; i < N; i++) {
+  var y = 1 - (i / (N - 1)) * 2, rad = Math.sqrt(1 - y * y), th = i * 2.399963;
+  BASE.push({ x: Math.cos(th) * rad, y: y, z: Math.sin(th) * rad, theta: Math.atan2(Math.sin(th) * rad, Math.cos(th) * rad), phi: Math.acos(y) });
+}
+function lerp3(a, b, t) { return 'rgb(' + Math.round(a[0] + (b[0] - a[0]) * t) + ',' + Math.round(a[1] + (b[1] - a[1]) * t) + ',' + Math.round(a[2] + (b[2] - a[2]) * t) + ')'; }
+class Component extends DCLogic {
+  componentDidMount() {
+    this.timer = setInterval(() => this.setState({ tick: ((this.state && this.state.tick) || 0) + 1 }), 2800);
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var last = performance.now(), acc = 0;
+    var loop = (now) => {
+      var dt = Math.min((now - last) / 1000, 0.1);
+      last = now; acc += dt;
+      var v = LOOKS[this.phase().look];
+      this.speed = this.speed == null ? v.speed : this.speed + (v.speed - this.speed) * Math.min(1, dt * 4);
+      this.angle = (this.angle || 0) + dt * this.speed;
+      this.wavePhase = (this.wavePhase || 0) + dt * v.wave;
+      if (acc > 1 / 30) { acc = 0; this.setState({ frame: ((this.state && this.state.frame) || 0) + 1 }); }
+      this.raf = requestAnimationFrame(loop);
+    };
+    this.raf = requestAnimationFrame(loop);
+  }
+  componentWillUnmount() { clearInterval(this.timer); cancelAnimationFrame(this.raf); }
+  phase() { return PHASES[((this.state && this.state.tick) || 0) % PHASES.length]; }
+  renderVals() {
+    var idx = ((this.state && this.state.tick) || 0) % PHASES.length;
+    var phase = PHASES[idx], v = LOOKS[phase.look], P = PALETTE[THEME];
+    var ang = this.angle || 0, ph = this.wavePhase || 0, ca = Math.cos(ang), sa = Math.sin(ang);
+    var hot = phase.look === 'think';
+    var points = BASE.map(function (p) {
+      var k0 = 1 + v.amp * Math.sin(3 * p.theta + ph) * Math.sin(2 * p.phi + ph * 0.7);
+      var px = p.x * k0, py = p.y * k0, pz = p.z * k0;
+      var x = px * ca + pz * sa, z = -px * sa + pz * ca;
+      var yy = py * CT - z * ST; z = py * ST + z * CT;
+      var k = F / (F + z * R), depth = Math.max(0, Math.min(1, (1 - z) / 2));
+      return {
+        x: (C + x * R * k).toFixed(1), y: (C + yy * R * k).toFixed(1),
+        r: (0.5 + 0.8 * depth).toFixed(2),
+        o: (0.3 + 0.7 * depth).toFixed(2),
+        c: hot ? lerp3(P.back, P.gold, 0.4 + 0.6 * depth) : lerp3(P.back, P.front, depth)
+      };
+    });
+    return { points: points, label: phase.label, accent: P.accent[idx] };
+  }
+}
+</script>
+</body>
+</html>

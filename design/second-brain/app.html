@@ -1,0 +1,1055 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第二大腦 App 設計稿</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.184.0/build/three.module.js"
+  },
+  "integrity": {
+    "https://unpkg.com/three@0.184.0/build/three.module.js": "sha384-8FCZ1eVO6it4+pbec2aDtnTrwjWXZLJRC+MAGCIPDgsYnUrl/E0A2YlF8ioMKI/J",
+    "https://unpkg.com/three@0.184.0/build/three.core.js": "sha384-dw2ooPewaEIrAgl6oFDBmmBWCE9oW9LxRGcfwZ0hLvEprzo202wXl7vCYHRlSnOT"
+  }
+}
+</script>
+<style>
+/* 頁面外框 */
+:root, :root[data-theme="dark"] {
+  --bg: #07090B; --surface: #111418; --surface-2: #171B20; --line: rgba(230, 235, 238, 0.08); --line-2: rgba(230, 235, 238, 0.14);
+  --text: #E6EBEE; --muted: #8A949C; --faint: #5A636B; --pill: rgba(230, 235, 238, 0.08); --focus: #AEC8FF;
+  --screen-bg: #0A0C0E;
+  /* 畫面內共用 */
+  --link: #9AA5AD; --link-hover: #E6EBEE; --placeholder: #7C8790;
+  --acc-blue: #AEC8FF; --acc-gold: #FFD27A; --acc-speak: #D6E3FF;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #E9EDF2; --surface: #FFFFFF; --surface-2: #DDE3EA; --line: rgba(16, 24, 40, 0.08); --line-2: rgba(16, 24, 40, 0.14);
+    --text: #10151C; --muted: #5B6672; --faint: #8C96A1; --pill: rgba(16, 24, 40, 0.06); --focus: #1C3CA5;
+    --screen-bg: #F3F5F8;
+    --link: #4E5A66; --link-hover: #0F1720; --placeholder: #66727E;
+    --acc-blue: #3A68D4; --acc-gold: #A86F00; --acc-speak: #3A68D4;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #E9EDF2; --surface: #FFFFFF; --surface-2: #DDE3EA; --line: rgba(16, 24, 40, 0.08); --line-2: rgba(16, 24, 40, 0.14);
+  --text: #10151C; --muted: #5B6672; --faint: #8C96A1; --pill: rgba(16, 24, 40, 0.06); --focus: #1C3CA5;
+  --screen-bg: #F3F5F8;
+  --link: #4E5A66; --link-hover: #0F1720; --placeholder: #66727E;
+  --acc-blue: #3A68D4; --acc-gold: #A86F00; --acc-speak: #3A68D4;
+}
+:root, :root[data-theme="dark"] {
+  --c1: #0a0c0e;
+  --c2: #e6ebee;
+  --c3: #aec8ff;
+  --c4: #1c2329;
+  --c5: #2f3840;
+  --c6: #9aa5ad;
+  --c7: #232a30;
+  --c8: #f0b25a;
+  --c9: #7c8790;
+  --c10: #f0645a;
+  --c11: #111417;
+  --c12: #0a0c0e;
+  --c13: rgba(30, 35, 41, 0.56);
+  --c14: rgba(255, 255, 255, 0.09);
+  --c15: rgba(0, 0, 0, 0.45);
+  --c16: rgba(255, 255, 255, 0.07);
+  --c17: rgba(203, 210, 219, 0.14);
+  --c18: #8a949c;
+  --c19: #0e1114;
+  --c20: #3a3226;
+  --c21: #15130f;
+  --c22: #4fc48a;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+  --c1: #f3f5f8;
+  --c2: #0f1720;
+  --c3: #3a68d4;
+  --c4: #e4eaf3;
+  --c5: #c5ced8;
+  --c6: #4e5a66;
+  --c7: #dce2ea;
+  --c8: #b86e00;
+  --c9: #66727e;
+  --c10: #d2382c;
+  --c11: #ffffff;
+  --c12: #ffffff;
+  --c13: rgba(255, 255, 255, 0.62);
+  --c14: rgba(255, 255, 255, 0.9);
+  --c15: rgba(15, 23, 42, 0.12);
+  --c16: rgba(255, 255, 255, 0.8);
+  --c17: rgba(58, 104, 212, 0.1);
+  --c18: #5e6a76;
+  --c19: #f8fafc;
+  --c20: #f0d9b0;
+  --c21: #fff7ea;
+  --c22: #1e8a57;
+} }
+:root[data-theme="light"] {
+  --c1: #f3f5f8;
+  --c2: #0f1720;
+  --c3: #3a68d4;
+  --c4: #e4eaf3;
+  --c5: #c5ced8;
+  --c6: #4e5a66;
+  --c7: #dce2ea;
+  --c8: #b86e00;
+  --c9: #66727e;
+  --c10: #d2382c;
+  --c11: #ffffff;
+  --c12: #ffffff;
+  --c13: rgba(255, 255, 255, 0.62);
+  --c14: rgba(255, 255, 255, 0.9);
+  --c15: rgba(15, 23, 42, 0.12);
+  --c16: rgba(255, 255, 255, 0.8);
+  --c17: rgba(58, 104, 212, 0.1);
+  --c18: #5e6a76;
+  --c19: #f8fafc;
+  --c20: #f0d9b0;
+  --c21: #fff7ea;
+  --c22: #1e8a57;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--text); font-family: "IBM Plex Sans", "Noto Sans TC", system-ui, sans-serif; -webkit-font-smoothing: antialiased; transition: background 0.3s, color 0.3s; }
+button { font: inherit; color: inherit; }
+.wrap { max-width: 1840px; margin: 0 auto; padding: 28px 24px 80px; }
+header.top { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-end; justify-content: space-between; margin-bottom: 8px; }
+.eyebrow { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: 0.22em; color: var(--muted); text-transform: uppercase; }
+h1 { font-size: 22px; font-weight: 600; margin: 6px 0 0; }
+.lede { margin: 8px 0 0; font-size: 13.5px; line-height: 1.7; color: var(--muted); max-width: 640px; }
+.tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.seg { display: inline-flex; padding: 3px; border-radius: 12px; background: var(--pill); gap: 2px; }
+.seg button { border: 0; background: transparent; padding: 8px 14px; border-radius: 9px; font-size: 13px; color: var(--muted); cursor: pointer; transition: background 0.2s, color 0.2s; }
+.seg button:hover { color: var(--text); }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18); }
+.toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); cursor: pointer; user-select: none; }
+.toggle input { accent-color: var(--focus); }
+.tool-link { font-size: 13px; color: var(--text); text-decoration: none; border: 1px solid var(--line-2); border-radius: 10px; padding: 7px 12px; }
+.tool-link:hover { background: var(--pill); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+section.group { margin-top: 36px; }
+.group-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.group-h h2 { margin: 0; font-size: 17px; font-weight: 600; }
+.group-h p { margin: 0; font-size: 13px; color: var(--muted); }
+.grid { display: flex; flex-wrap: wrap; gap: 44px 40px; }
+figure.shot { margin: 0; display: grid; gap: 14px; justify-items: start; }
+figcaption { display: flex; align-items: baseline; gap: 10px; width: calc(390px * var(--k, 1)); }
+figcaption .no { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: 0.12em; color: var(--faint); }
+figcaption .name { font-size: 14px; font-weight: 500; flex: 1; }
+figcaption a { font-size: 12px; color: var(--muted); text-decoration: none; white-space: nowrap; }
+figcaption a:hover { color: var(--text); text-decoration: underline; }
+.phone-box { position: relative; width: calc(390px * var(--k, 1)); height: calc(844px * var(--k, 1)); }
+.phone { position: absolute; left: 0; top: 0; width: 390px; height: 844px; transform: scale(var(--k, 1)); transform-origin: top left; border-radius: 48px; overflow: hidden; background: var(--screen-bg);
+  box-shadow: 0 0 0 1px var(--line-2), 0 0 0 8px var(--surface-2), 0 0 0 9px var(--line-2), 0 28px 60px rgba(0, 0, 0, 0.28); transition: box-shadow 0.3s; }
+.phone.flash { box-shadow: 0 0 0 1px var(--line-2), 0 0 0 8px var(--focus), 0 0 0 9px var(--line-2), 0 28px 60px rgba(0, 0, 0, 0.28); }
+.note { margin-top: 40px; font-size: 12.5px; color: var(--faint); line-height: 1.8; max-width: 860px; }
+.note code { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--muted); }
+
+/* 畫面內容（沿用原設計稿的樣式） */
+.screen a { color: var(--link); }
+.screen a:hover { color: var(--link-hover); }
+.screen input::placeholder { color: var(--placeholder); }
+.screen [data-core-en] { transition: color 0.4s; }
+.screen { --core-accent: var(--acc-blue); }
+.screen[data-core-state="syncing"] { --core-accent: var(--acc-gold); }
+.screen[data-core-state="briefing"] { --core-accent: var(--acc-speak); }
+.core canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+@keyframes bn-blink { 50% { opacity: 0; } }
+.bn-blink { animation: bn-blink 1s steps(1) infinite; }
+@keyframes bn-dot { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+.bn-dot { animation: bn-dot 1.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .bn-blink, .bn-dot { animation: none; } }
+.rm .bn-blink, .rm .bn-dot { animation: none; }
+
+/* 單一畫面模式：?screen=main，給簡報截圖或嵌入 */
+body.single .wrap { padding: 32px 16px; display: grid; justify-items: center; }
+body.single header.top, body.single .group-h, body.single .note { display: none; }
+body.single section.group { margin: 0; }
+body.single figure.shot:not(.on) { display: none; }
+body.single section.group:not(:has(.shot.on)) { display: none; }
+/* &bare=1：不含外框與標題，畫面左上角對齊，視窗設成 390×844 截圖即為原尺寸 */
+body.bare { background: var(--screen-bg); }
+body.bare .wrap { padding: 0; justify-items: start; }
+body.bare figcaption { display: none; }
+body.bare .phone { border-radius: 0; box-shadow: none; }
+@media (max-width: 520px) { .wrap { padding: 20px 16px 60px; } .grid { gap: 36px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow">Burnish · Second Brain</div>
+      <h1>第二大腦 App 設計稿</h1>
+      <p class="lede">所有畫面都是 390 × 844 手機尺寸。核心、對話與空狀態畫面裡的 AI 本體是即時渲染的 3D 八十面體粒子；導覽列與畫面內的連結可以點，會捲到對應畫面。</p>
+    </div>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="配色">
+        <button data-theme-btn="dark">深色</button>
+        <button data-theme-btn="light">淺色</button>
+      </div>
+      <label class="toggle"><input type="checkbox" id="rmToggle"> 減少動態效果</label>
+      <a class="tool-link" href="core-80.html">八十面體本體稿 →</a>
+    </div>
+  </header>
+  <section class="group" aria-labelledby="g-main">
+    <div class="group-h"><h2 id="g-main">主要畫面</h2><p>核心、大腦、待辦、每日情報、設定</p></div>
+    <div class="grid">
+    <figure class="shot">
+      <figcaption><span class="no">01</span><span class="name">核心 · 待命</span><a href="?screen=main" data-single="main">單獨開啟 ↗</a></figcaption>
+      <div class="phone-box"><div class="phone screen" id="s-main">
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: var(--c1); color: var(--c2); font-family: 'IBM Plex Sans', 'Noto Sans TC', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="display: flex; align-items: center; justify-content: space-between; padding: 14px 24px 0">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><g stroke="var(--c3)" stroke-width="1.2" fill="none"><path d="M10 3 L4 10 L10 17 L16 10 Z"/><path d="M4 10 H16 M10 3 V17"/></g><g fill="var(--c3)"><circle cx="10" cy="3" r="2"/><circle cx="4" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/><circle cx="10" cy="17" r="2"/></g></svg>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.24em; color: var(--c2)">BURNISH</span>
+      <span class="bn-blink" style="width: 6px; height: 6px; border-radius: 50%; background: var(--c3)"></span>
+    </div>
+    <a href="#s-settings" data-go="settings" aria-label="設定與帳號" style="width: 44px; height: 44px; margin-right: -8px; display: flex; align-items: center; justify-content: center; text-decoration: none">
+      <span style="width: 32px; height: 32px; border-radius: 50%; background: var(--c4); border: 1px solid var(--c5); color: var(--c2); font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center">B</span>
+    </a>
+  </header>
+
+  <section aria-label="Agent 狀態" style="display: flex; flex-direction: column; align-items: center; padding: 6px 0 0">
+    <div class="core" data-core="hero" style="position: relative; width: 248px; height: 248px"><canvas aria-hidden="true"></canvas></div>
+
+    <div style="margin-top: 6px; display: flex; flex-direction: column; align-items: center; gap: 6px">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.32em; color: var(--core-accent)" data-core-en>STANDBY</span>
+      <span style="font-size: 18px; font-weight: 500; color: var(--c2)" data-core-zh>待命</span>
+    </div>
+
+  </section>
+
+  <section style="padding: 14px 24px 0; display: flex; flex-direction: column; gap: 6px">
+    <h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.01em">早安。</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--c6)">今天我整理好了三件你該知道的事<span class="bn-blink" style="color: var(--c3)">_</span></p>
+  </section>
+
+  <section aria-label="今日摘要" style="margin: 14px 24px 0; border-top: 1px solid var(--c7); display: flex; flex-direction: column">
+    <a href="#s-schedule" data-go="schedule" style="display: flex; align-items: center; justify-content: space-between; min-height: 46px; border-bottom: 1px solid var(--c7); text-decoration: none; color: var(--c2)">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--c8); width: 64px">提醒</span>
+      <span style="flex: 1; font-size: 14px">15:00 交數位系統作業</span>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--c9)">T−6h</span>
+    </a>
+    <a href="#s-briefing" data-go="briefing" style="display: flex; align-items: center; justify-content: space-between; min-height: 46px; border-bottom: 1px solid var(--c7); text-decoration: none; color: var(--c2)">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--c3); width: 64px">盤勢</span>
+      <span style="flex: 1; font-size: 14px">費半隔夜收漲</span>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--c10)">▲ 1.84%</span>
+    </a>
+    <a href="#s-schedule" data-go="schedule" style="display: flex; align-items: center; justify-content: space-between; min-height: 46px; border-bottom: 1px solid var(--c7); text-decoration: none; color: var(--c2)">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--c3); width: 64px">信件</span>
+      <span style="flex: 1; font-size: 14px">3 封待處理，1 封高優先</span>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--c9)">NTUST</span>
+    </a>
+  </section>
+
+  <div style="flex: 1"></div>
+
+  <div role="group" aria-label="快速記錄" style="margin: 0 16px 10px; display: flex; gap: 8px">
+    <button type="button" style="flex: 1; min-height: 40px; display: flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--c7); border-radius: 12px; background: var(--c11); color: var(--c6); font-family: inherit; font-size: 12px; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>拍照</button>
+    <button type="button" style="flex: 1; min-height: 40px; display: flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--c7); border-radius: 12px; background: var(--c11); color: var(--c6); font-family: inherit; font-size: 12px; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>貼上連結</button>
+    <button type="button" style="flex: 1; min-height: 40px; display: flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--c7); border-radius: 12px; background: var(--c11); color: var(--c6); font-family: inherit; font-size: 12px; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 12h2M8 8v8M12 5v14M16 8v8M20 12h-2"/></svg>語音記錄</button>
+  </div>
+
+  <form style="margin: 0 16px 98px; display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 6px 0 16px; border: 1px solid var(--c5); border-radius: 18px; background: var(--c11)">
+    <label for="main-ask" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">對 Burnish 說話</label>
+    <input id="main-ask" type="text" placeholder="問 Burnish，或丟給它記住…" style="flex: 1; min-width: 0; background: transparent; border: 0; outline: none; color: var(--c2); font-size: 15px; font-family: inherit">
+    <a href="#s-chat" data-go="chat" aria-label="語音輸入" style="width: 44px; height: 44px; border-radius: 14px; background: var(--c3); display: flex; align-items: center; justify-content: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--c12)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+    </a>
+  </form>
+
+  <nav aria-label="主選單" style="position: absolute; left: 19px; bottom: 20px; width: 352px; height: 62px; box-sizing: border-box; padding: 0 8px; border-radius: 34px; background: var(--c13); border: 1px solid var(--c14); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); box-shadow: 0 10px 34px var(--c15), inset 0 1px 0 var(--c16); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; z-index: 5">
+    <a href="#s-main" data-go="main" aria-label="核心" aria-current="page" style="justify-self: center; width: 78px; height: 48px; border-radius: 26px; display: flex; align-items: center; justify-content: center; color: var(--c3); background: var(--c17)">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l7.9 4.6v9.2L12 21.2l-7.9-4.6V7.4z"/><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3.4M12 17.8v3.4"/></svg></a>
+    <a href="#s-brain" data-go="brain" aria-label="大腦" style="justify-self: center; width: 78px; height: 48px; border-radius: 26px; display: flex; align-items: center; justify-content: center; color: var(--c18)">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a href="#s-schedule" data-go="schedule" aria-label="待辦" style="justify-self: center; width: 78px; height: 48px; border-radius: 26px; display: flex; align-items: center; justify-content: center; color: var(--c18)">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5l1.6 1.6L9 5.2M4.5 12.5l1.6 1.6L9 11.2"/><path d="M12.5 7h7M12.5 13h7M5 18.5h14.5"/></svg></a>
+    <a href="#s-briefing" data-go="briefing" aria-label="情報" style="justify-self: center; width: 78px; height: 48px; border-radius: 26px; display: flex; align-items: center; justify-content: center; color: var(--c18)">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12h4l2.2-5.5 4.6 11 2.2-5.5h6"/></svg></a>
+  </nav>
+</div>
+      </div></div>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="no">01b</span><span class="name">核心 · 對話中</span><a href="?screen=chat" data-single="chat">單獨開啟 ↗</a></figcaption>
+      <div class="phone-box"><div class="phone screen" id="s-chat">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: var(--c1); color: var(--c2); font-family: 'IBM Plex Sans', 'Noto Sans TC', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="display: flex; align-items: center; gap: 8px; padding: 12px 12px 10px; border-bottom: 1px solid var(--c7)">
+    <a href="#s-main" data-go="main" aria-label="收起對話，回到核心" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--c6)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+    </a>
+    <div class="core" data-core="mini" aria-hidden="true" style="position: relative; width: 44px; height: 44px; flex: none"><canvas></canvas></div>
+    <div style="display: flex; flex-direction: column; gap: 3px">
+      <span style="font-size: 15px; font-weight: 600">Burnish</span>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.24em; color: var(--core-accent)" data-core-en>STANDBY</span>
+    </div>
+  </header>
+
+  <main style="flex: 1; padding: 14px 16px 8px; display: flex; flex-direction: column; gap: 12px; overflow: hidden">
+
+    <p style="margin: 0; align-self: flex-end; max-width: 78%; padding: 10px 14px; border-radius: 14px 14px 4px 14px; background: var(--c4); font-size: 14px; line-height: 1.55">明天下午三點提醒我交數位系統作業</p>
+
+    <div style="display: flex; flex-direction: column; gap: 8px; max-width: 92%">
+      <p style="margin: 0; font-size: 14px; line-height: 1.6">好，明天 15:00 提醒你。</p>
+      <div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: var(--c11); border: 1px solid var(--c7)">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--c8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 13px">交數位系統作業</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--c6)">10/23 週五 15:00</span>
+        </div>
+        <a href="#s-schedule" data-go="schedule" style="min-height: 36px; padding: 0 12px; display: flex; align-items: center; border-radius: 10px; border: 1px solid var(--c5); color: var(--c2); font-size: 12px; text-decoration: none">查看</a>
+      </div>
+      <details open="open" style="border: 1px solid var(--c7); border-radius: 12px; padding: 8px 12px; font-family: 'IBM Plex Mono', monospace; font-size: 11px">
+        <summary style="cursor: pointer; color: var(--c9); letter-spacing: 0.08em">處理軌跡 · 3 步</summary>
+        <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 8px">
+          <div style="display: flex; gap: 10px"><span style="color: var(--c9)">01</span><span style="color: var(--c6); width: 34px">意圖</span><span style="flex: 1">SET_REMINDER</span><span style="color: var(--c3)">0.96</span></div>
+          <div style="display: flex; gap: 10px"><span style="color: var(--c9)">02</span><span style="color: var(--c6); width: 34px">時間</span><span style="flex: 1">10/23 15:00</span><span style="color: var(--c3)">OK</span></div>
+          <div style="display: flex; gap: 10px"><span style="color: var(--c9)">03</span><span style="color: var(--c6); width: 34px">寫入</span><span style="flex: 1">reminders/</span><span style="color: var(--c3)">OK</span></div>
+        </div>
+      </details>
+    </div>
+
+    <div style="align-self: flex-end; max-width: 70%; display: flex; flex-direction: column; gap: 6px; align-items: flex-end">
+      <div role="img" aria-label="使用者傳送的白板照片" style="width: 168px; height: 104px; border-radius: 12px; background: repeating-linear-gradient(135deg, var(--c11) 0 8px, var(--c19) 8px 16px); border: 1px solid var(--c5); display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: var(--c9)">[白板照片]</div>
+      <p style="margin: 0; padding: 10px 14px; border-radius: 14px 14px 4px 14px; background: var(--c4); font-size: 14px">存起來</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px; max-width: 92%">
+      <p style="margin: 0; font-size: 14px; line-height: 1.6">已存進「學習」：MESI 快取一致性的白板筆記。</p>
+      <div style="display: flex; gap: 8px">
+        <a href="#s-note" data-go="note" style="min-height: 36px; padding: 0 12px; display: flex; align-items: center; border-radius: 999px; border: 1px solid var(--c5); color: var(--c3); font-size: 12px; text-decoration: none">查看筆記</a>
+        <button type="button" style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--c5); background: transparent; color: var(--c6); font-family: inherit; font-size: 12px; cursor: pointer">復原</button>
+      </div>
+    </div>
+
+    <p style="margin: 0; align-self: flex-end; max-width: 78%; padding: 10px 14px; border-radius: 14px 14px 4px 14px; background: var(--c4); font-size: 14px; line-height: 1.55">冰島極光什麼時候去最好？</p>
+
+    <div style="display: flex; flex-direction: column; gap: 8px; max-width: 92%">
+      <p style="margin: 0; font-size: 14px; line-height: 1.6">你的大腦裡還沒有冰島的筆記。</p>
+      <div style="display: flex; gap: 8px">
+        <button type="button" style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--c5); background: transparent; color: var(--c6); font-family: inherit; font-size: 12px; cursor: pointer">換個問法</button>
+      </div>
+    </div>
+  </main>
+
+  <form style="margin: 0 16px 16px; display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 6px 0 6px; border: 1px solid var(--c3); border-radius: 18px; background: var(--c11)">
+    <button type="button" aria-label="拍照或傳圖片" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--c6)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>
+    </button>
+    <label for="chat-ask2" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">對 Burnish 說話</label>
+    <input id="chat-ask2" type="text" placeholder="繼續問，或丟給它記住…" style="flex: 1; min-width: 0; background: transparent; border: 0; outline: none; color: var(--c2); font-size: 15px; font-family: inherit">
+    <button type="button" aria-label="送出" style="width: 44px; height: 44px; border: 0; border-radius: 14px; background: var(--c3); display: flex; align-items: center; justify-content: center; cursor: pointer">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--c12)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+    </button>
+  </form>
+</div>
+      </div></div>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="no">02</span><span class="name">大腦</span><a href="?screen=brain" data-single="brain">單獨開啟 ↗</a></figcaption>
+      <div class="phone-box"><div class="phone screen" id="s-brain">
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: var(--c1); color: var(--c2); font-family: 'IBM Plex Sans', 'Noto Sans TC', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="padding: 24px 24px 0; display: flex; flex-direction: column; gap: 4px">
+    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.24em; color: var(--c9)">MEMORY</span>
+    <h1 style="margin: 0; font-size: 26px; font-weight: 600">大腦</h1>
+  </header>
+
+  <div style="margin: 16px 16px 0; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 14px; border: 1px solid var(--c5); border-radius: 14px; background: var(--c11)">
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--c9)" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <label for="brain-q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">搜尋筆記</label>
+    <input id="brain-q" type="search" placeholder="用一句話問你的筆記" style="flex: 1; min-width: 0; background: transparent; border: 0; outline: none; color: var(--c2); font-size: 14px; font-family: inherit">
+  </div>
+
+  <div role="group" aria-label="依類型篩選" style="margin: 12px 16px 0; display: flex; gap: 6px">
+    <button type="button" aria-pressed="true" style="min-height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--c3); background: var(--c3); color: var(--c1); font-family: inherit; font-size: 12px; font-weight: 500; cursor: pointer">全部</button>
+    <button type="button" aria-pressed="false" style="min-height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--c5); background: transparent; color: var(--c6); font-family: inherit; font-size: 12px; cursor: pointer">連結</button>
+    <button type="button" aria-pressed="false" style="min-height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--c5); background: transparent; color: var(--c6); font-family: inherit; font-size: 12px; cursor: pointer">圖片</button>
+    <button type="button" aria-pressed="false" style="min-height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--c5); background: transparent; color: var(--c6); font-family: inherit; font-size: 12px; cursor: pointer">文字</button>
+    <button type="button" aria-pressed="false" style="min-height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--c5); background: transparent; color: var(--c6); font-family: inherit; font-size: 12px; cursor: pointer">檔案</button>
+  </div>
+
+  <section aria-label="筆記" style="margin: 16px 16px 0; display: flex; flex-direction: column; gap: 8px">
+    <a href="#s-note" data-go="note" style="padding: 12px 14px; border: 1px solid var(--c7); border-radius: 12px; display: flex; gap: 12px; text-decoration: none; color: var(--c2)">
+      <span aria-hidden="true" style="width: 36px; height: 36px; flex: none; border-radius: 10px; background: var(--c4); display: flex; align-items: center; justify-content: center; color: var(--c3)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M20 16l-5-5-8 8"/></svg></span>
+      <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+        <span style="font-size: 14px">蒂卡波湖星空導覽</span>
+        <span style="font-size: 12px; line-height: 1.5; color: var(--c6)">暗空保護區，約翰山天文台夜間導覽需預約。</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--c9)">旅遊 · 昨天</span>
+      </span>
+    </a>
+    <a href="#s-note" data-go="note" style="padding: 12px 14px; border: 1px solid var(--c7); border-radius: 12px; display: flex; gap: 12px; text-decoration: none; color: var(--c2)">
+      <span aria-hidden="true" style="width: 36px; height: 36px; flex: none; border-radius: 10px; background: var(--c4); display: flex; align-items: center; justify-content: center; color: var(--c3)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M20 16l-5-5-8 8"/></svg></span>
+      <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+        <span style="font-size: 14px">MESI 快取一致性白板筆記</span>
+        <span style="font-size: 12px; line-height: 1.5; color: var(--c6)">四種狀態與 snooping 的差異。</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--c9)">學習 · 剛剛</span>
+      </span>
+    </a>
+    <a href="#s-note" data-go="note" style="padding: 12px 14px; border: 1px solid var(--c7); border-radius: 12px; display: flex; gap: 12px; text-decoration: none; color: var(--c2)">
+      <span aria-hidden="true" style="width: 36px; height: 36px; flex: none; border-radius: 10px; background: var(--c4); display: flex; align-items: center; justify-content: center; color: var(--c3)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span>
+      <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+        <span style="font-size: 14px">凱庫拉出海觀鯨行程比較</span>
+        <span style="font-size: 12px; line-height: 1.5; color: var(--c6)">Whale Watch Kaikoura，冬季抹香鯨機率最高。</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--c9)">旅遊 · 10/18</span>
+      </span>
+    </a>
+    <a href="#s-note" data-go="note" style="padding: 12px 14px; border: 1px solid var(--c7); border-radius: 12px; display: flex; gap: 12px; text-decoration: none; color: var(--c2)">
+      <span aria-hidden="true" style="width: 36px; height: 36px; flex: none; border-radius: 10px; background: var(--c4); display: flex; align-items: center; justify-content: center; color: var(--c3)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 6h14M5 11h14M5 16h9"/></svg></span>
+      <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+        <span style="font-size: 14px">期末專題：PWA 接 Firestore</span>
+        <span style="font-size: 12px; line-height: 1.5; color: var(--c6)">Vercel 加 serverless API，和 Bot 共用資料庫。</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--c9)">學習 · 10/15</span>
+      </span>
+    </a>
+  </section>
+
+  <div style="flex: 1; min-height: 96px"></div>
+
+  <nav aria-label="主選單" style="position: absolute; left: 19px; bottom: 20px; width: 352px; height: 62px; box-sizing: border-box; padding: 0 8px; border-radius: 34px; background: var(--c13); border: 1px solid var(--c14); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); box-shadow: 0 10px 34px var(--c15), inset 0 1px 0 var(--c16); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; z-index: 5">
+    <a href="#s-main" data-go="main" aria-label="核心" style="justify-self: center; width: 78px; height: 48px; border-radius: 26px; display: flex; align-items: center; justify-content: center; color: var(--c18)">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l7.9 4.6v9.2L12 21.2l-7.9-4.6V7.4z"/><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3.4M12 17.8v3.4"/></svg></a>
+    <a href="#s-brain" data-go="brain" aria-label="大腦" aria-current="page" style="justify-self: center; width: 78px; height: 48px; border-radius: 26px; display: flex; align-items: center; justify-content: center; color: var(--c3); background: var(--c17)">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a href="#s-schedule" data-go="schedule" aria-label="待辦" style="justify-self: center; width: 78px; height: 48px; border-radius: 26px; display: flex; align-items: center; justify-content: center; color: var(--c18)">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5l1.6 1.6L9 5.2M4.5 12.5l1.6 1.6L9 11.2"/><path d="M12.5 7h7M12.5 13h7M5 18.5h14.5"/></svg></a>
+    <a href="#s-briefing" data-go="briefing" aria-label="情報" style="justify-self: center; width: 78px; height: 48px; border-radius: 26px; display: flex; align-items: center; justify-content: center; color: var(--c18)">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12h4l2.2-5.5 4.6 11 2.2-5.5h6"/></svg></a>
+  </nav>
+</div>
+      </div></div>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="no">02b</span><span class="name">筆記詳情</span><a href="?screen=note" data-single="note">單獨開啟 ↗</a></figcaption>
+      <div class="phone-box"><div class="phone screen" id="s-note">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: var(--c1); color: var(--c2); font-family: 'IBM Plex Sans', 'Noto Sans TC', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 0">
+    <a href="#s-brain" data-go="brain" aria-label="返回大腦" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--c6)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+    </a>
+    <div style="display: flex; gap: 4px">
+      <button type="button" aria-label="編輯筆記" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--c6)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>
+      <button type="button" aria-label="刪除筆記" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--c6)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/></svg></button>
+    </div>
+  </header>
+
+  <article style="padding: 8px 24px 0; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; align-items: center; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--c9)">
+      <span style="padding: 3px 8px; border-radius: 999px; border: 1px solid var(--c5); color: var(--c3)">旅遊</span>
+      <span>10/21 · 來自 Discord</span>
+    </div>
+    <h1 style="margin: 0; font-size: 24px; font-weight: 600; line-height: 1.35">蒂卡波湖星空導覽</h1>
+
+    <div role="img" aria-label="原始圖片" style="height: 168px; border-radius: 14px; background: repeating-linear-gradient(135deg, var(--c11) 0 8px, var(--c19) 8px 16px); border: 1px solid var(--c7); display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: var(--c9)">[原始圖片]</div>
+
+    <section aria-label="重點" style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.24em; color: var(--c9)">BURNISH 整理的重點</span>
+      <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.8; color: var(--c2)">
+        <li>國際暗空保護區，晴朗夜晚可看到銀河</li>
+        <li>約翰山天文台夜間導覽需提前預約</li>
+        <li>好牧羊人教堂是拍星軌的經典位置</li>
+      </ul>
+    </section>
+
+    <a href="#" style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--c7); border-radius: 12px; background: var(--c11); text-decoration: none; color: var(--c2)">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--c3)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
+      <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px">原始來源</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--c9); overflow: hidden; text-overflow: ellipsis; white-space: nowrap">[來源網址]</span></span>
+    </a>
+
+    <section aria-label="相關筆記" style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.24em; color: var(--c9)">相關筆記</span>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap">
+        <a href="#s-note" data-go="note" style="min-height: 34px; padding: 0 12px; display: flex; align-items: center; border-radius: 999px; border: 1px solid var(--c5); color: var(--c2); font-size: 12px; text-decoration: none">凱庫拉出海觀鯨</a>
+        <a href="#s-note" data-go="note" style="min-height: 34px; padding: 0 12px; display: flex; align-items: center; border-radius: 999px; border: 1px solid var(--c5); color: var(--c2); font-size: 12px; text-decoration: none">南島自駕路線</a>
+        <a href="#s-note" data-go="note" style="min-height: 34px; padding: 0 12px; display: flex; align-items: center; border-radius: 999px; border: 1px solid var(--c5); color: var(--c2); font-size: 12px; text-decoration: none">星空攝影設定</a>
+      </div>
+    </section>
+  </article>
+
+  <div style="flex: 1"></div>
+
+  <a href="#s-chat" data-go="chat" style="margin: 0 16px 20px; min-height: 52px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 16px; background: var(--c3); color: var(--c1); font-size: 14px; font-weight: 500; text-decoration: none">
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l7.9 4.6v9.2L12 21.2l-7.9-4.6V7.4z"/><circle cx="12" cy="12" r="3.2"/></svg>
+    問 Burnish 這則筆記
+  </a>
+</div>
+      </div></div>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="no">03</span><span class="name">待辦</span><a href="?screen=schedule" data-single="schedule">單獨開啟 ↗</a></figcaption>
+      <div class="phone-box"><div class="phone screen" id="s-schedule">
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: var(--c1); color: var(--c2); font-family: 'IBM Plex Sans', 'Noto Sans TC', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="padding: 24px 24px 0; display: flex; flex-direction: column; gap: 4px">
+    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.24em; color: var(--c9)">TO-DO · 10/22 週四</span>
+    <h1 style="margin: 0; font-size: 26px; font-weight: 600">待辦</h1>
+  </header>
+
+  <section aria-label="今天" style="margin: 18px 16px 0; display: flex; flex-direction: column; gap: 8px">
+    <span style="margin-left: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.24em; color: var(--c9)">今天</span>
+
+    <article style="padding: 12px 14px; border: 1px solid var(--c20); border-radius: 12px; background: var(--c21); display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: flex-start; gap: 10px">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--c8); padding-top: 1px">15:00</span>
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px">交數位系統作業</span><span style="font-size: 12px; color: var(--c6)">提醒 · 從對話建立</span></span>
+      </div>
+      <div style="display: flex; gap: 8px">
+        <button type="button" style="flex: 1; min-height: 36px; border-radius: 10px; border: 0; background: var(--c8); color: var(--c12); font-family: inherit; font-size: 12px; font-weight: 500; cursor: pointer">完成</button>
+        <button type="button" style="flex: 1; min-height: 36px; border-radius: 10px; border: 1px solid var(--c20); background: transparent; color: var(--c2); font-family: inherit; font-size: 12px; cursor: pointer">延後 1 小時</button>
+      </div>
+    </article>
+
+    <div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--c7); border-radius: 12px">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--c6)">19:30</span>
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px">演算法讀書會</span><span style="font-size: 12px; color: var(--c6)">圖書館 B1 討論室</span></span>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.12em; color: var(--c3)">行事曆</span>
+    </div>
+  </section>
+
+  <section aria-label="需要處理的信件" style="margin: 20px 16px 0; display: flex; flex-direction: column; gap: 8px">
+    <div style="margin: 0 8px; display: flex; justify-content: space-between"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.24em; color: var(--c9)">需要處理的信件</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--c9)">NTUST</span></div>
+    <article style="padding: 12px 14px; border: 1px solid var(--c7); border-radius: 12px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; gap: 10px">
+        <span style="width: 3px; align-self: stretch; background: var(--c10); border-radius: 2px"></span>
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.12em; color: var(--c10)">高優先 · 需要回覆</span><span style="font-size: 14px">[信件主旨]</span><span style="font-size: 12px; color: var(--c6)">[寄件單位]</span></span>
+      </div>
+      <div style="display: flex; gap: 8px">
+        <button type="button" style="flex: 1; min-height: 36px; border-radius: 10px; border: 1px solid var(--c5); background: transparent; color: var(--c2); font-family: inherit; font-size: 12px; cursor: pointer">已處理</button>
+        <button type="button" style="flex: 1; min-height: 36px; border-radius: 10px; border: 1px solid var(--c5); background: transparent; color: var(--c2); font-family: inherit; font-size: 12px; cursor: pointer">開啟原信</button>
+      </div>
+    </article>
+    <article style="padding: 12px 14px; border: 1px solid var(--c7); border-radius: 12px; display: flex; gap: 10px; align-items: center">
+      <span style="width: 3px; align-self: stretch; background: var(--c8); border-radius: 2px"></span>
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.12em; color: var(--c8)">期限 10/25</span><span style="font-size: 14px">[信件主旨]</span></span>
+      <button type="button" style="min-height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--c5); background: transparent; color: var(--c2); font-family: inherit; font-size: 12px; cursor: pointer">加入提醒</button>
+    </article>
+  </section>
+
+  <section aria-label="之後" style="margin: 20px 16px 0; display: flex; flex-direction: column; gap: 8px">
+    <span style="margin-left: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.24em; color: var(--c9)">之後</span>
+    <div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--c7); border-radius: 12px">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--c6)">10/24</span>
+      <span style="flex: 1; font-size: 14px">繳交期中專題簡報</span>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.12em; color: var(--c8)">提醒</span>
+    </div>
+    <button type="button" aria-expanded="false" style="min-height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; border: 0; border-radius: 12px; background: transparent; color: var(--c9); font-family: inherit; font-size: 13px; cursor: pointer">已完成 · 3<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+  </section>
+
+  <div style="flex: 1; min-height: 16px"></div>
+
+  <a href="#s-chat" data-go="chat" style="margin: 0 16px 98px; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 10px; border: 1px dashed var(--c5); border-radius: 14px; text-decoration: none; color: var(--c6); font-size: 14px">
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 12h2M8 8v8M12 5v14M16 8v8M20 12h-2"/></svg>
+    用說的新增提醒
+  </a>
+
+  <nav aria-label="主選單" style="position: absolute; left: 19px; bottom: 20px; width: 352px; height: 62px; box-sizing: border-box; padding: 0 8px; border-radius: 34px; background: var(--c13); border: 1px solid var(--c14); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); box-shadow: 0 10px 34px var(--c15), inset 0 1px 0 var(--c16); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; z-index: 5">
+    <a href="#s-main" data-go="main" aria-label="核心" style="justify-self: center; width: 78px; height: 48px; border-radius: 26px; display: flex; align-items: center; justify-content: center; color: var(--c18)">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l7.9 4.6v9.2L12 21.2l-7.9-4.6V7.4z"/><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3.4M12 17.8v3.4"/></svg></a>
+    <a href="#s-brain" data-go="brain" aria-label="大腦" style="justify-self: center; width: 78px; height: 48px; border-radius: 26px; display: flex; align-items: center; justify-content: center; color: var(--c18)">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a href="#s-schedule" data-go="schedule" aria-label="待辦" aria-current="page" style="justify-self: center; width: 78px; height: 48px; border-radius: 26px; display: flex; align-items: center; justify-content: center; color: var(--c3); background: var(--c17)">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5l1.6 1.6L9 5.2M4.5 12.5l1.6 1.6L9 11.2"/><path d="M12.5 7h7M12.5 13h7M5 18.5h14.5"/></svg></a>
+    <a href="#s-briefing" data-go="briefing" aria-label="情報" style="justify-self: center; width: 78px; height: 48px; border-radius: 26px; display: flex; align-items: center; justify-content: center; color: var(--c18)">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12h4l2.2-5.5 4.6 11 2.2-5.5h6"/></svg></a>
+  </nav>
+</div>
+      </div></div>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="no">04</span><span class="name">每日情報</span><a href="?screen=briefing" data-single="briefing">單獨開啟 ↗</a></figcaption>
+      <div class="phone-box"><div class="phone screen" id="s-briefing">
+<div style="position: relative; width: 390px; height: 1000px; box-sizing: border-box; background: var(--c1); color: var(--c2); font-family: 'IBM Plex Sans', 'Noto Sans TC', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="padding: 24px 16px 0 24px; display: flex; align-items: flex-end; justify-content: space-between">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.24em; color: var(--c9)">DAILY BRIEFING · 08:00</span>
+      <h1 style="margin: 0; font-size: 26px; font-weight: 600">每日情報</h1>
+    </div>
+    <div role="group" aria-label="切換日期" style="display: flex; align-items: center">
+      <button type="button" aria-label="前一天" style="width: 40px; height: 40px; border: 0; border-radius: 10px; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--c6)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--c2)">10/22 週四</span>
+      <button type="button" aria-label="後一天" style="width: 40px; height: 40px; border: 0; border-radius: 10px; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--c5)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </header>
+
+  <a href="#" style="margin: 18px 16px 0; display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px solid var(--c5); border-radius: 14px; background: var(--c11); text-decoration: none; color: var(--c2)">
+    <span aria-hidden="true" style="width: 36px; height: 36px; flex: none; border-radius: 10px; background: var(--c4); display: flex; align-items: center; justify-content: center; color: var(--c3)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 19V9M10 19V5M15 19v-7M20 19v-4"/></svg></span>
+    <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px">本週摘要已整理好</span><span style="font-size: 12px; color: var(--c6)">12 則筆記、3 件下週要追蹤的事</span></span>
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--c9)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+  </a>
+
+  <section aria-label="隔夜盤勢" style="margin: 22px 16px 0; display: flex; flex-direction: column; gap: 10px">
+    <span style="margin-left: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.24em; color: var(--c9)">OVERNIGHT · 紅漲綠跌</span>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+      <div style="padding: 12px 14px; border: 1px solid var(--c7); border-radius: 12px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: var(--c6)">道瓊</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 18px; color: var(--c10)">▲ 0.42%</span></div>
+      <div style="padding: 12px 14px; border: 1px solid var(--c7); border-radius: 12px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: var(--c6)">標普</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 18px; color: var(--c10)">▲ 0.31%</span></div>
+      <div style="padding: 12px 14px; border: 1px solid var(--c7); border-radius: 12px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: var(--c6)">那指</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 18px; color: var(--c22)">▼ 0.18%</span></div>
+      <div style="padding: 12px 14px; border: 1px solid var(--c3); border-radius: 12px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: var(--c6)">費半 · 異常波動</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 18px; color: var(--c10)">▲ 1.84%</span></div>
+    </div>
+  </section>
+
+  <section aria-label="AI 雷達" style="margin: 24px 16px 0; display: flex; flex-direction: column; gap: 8px">
+    <span style="margin-left: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.24em; color: var(--c9)">AI RADAR</span>
+    <article style="padding: 12px 14px; border: 1px solid var(--c7); border-radius: 12px; display: flex; flex-direction: column; gap: 6px">
+      <div style="display: flex; align-items: center; gap: 8px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.12em; color: var(--c12); background: var(--c8); padding: 2px 6px; border-radius: 4px">行動</span><span style="font-size: 14px; flex: 1">[新模型發布標題]</span></div>
+      <p style="margin: 0; font-size: 12px; line-height: 1.6; color: var(--c6)">跟你的專案有關：可直接替換目前的意圖分類模型。</p>
+      <a href="#s-chat" data-go="chat" style="align-self: flex-start; min-height: 32px; display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--c3); text-decoration: none">追問 Burnish<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
+    </article>
+    <article style="padding: 12px 14px; border: 1px solid var(--c7); border-radius: 12px; display: flex; flex-direction: column; gap: 6px">
+      <div style="display: flex; align-items: center; gap: 8px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.12em; color: var(--c3); border: 1px solid var(--c3); padding: 1px 6px; border-radius: 4px">測試</span><span style="font-size: 14px; flex: 1">[開發工具更新標題]</span></div>
+      <p style="margin: 0; font-size: 12px; line-height: 1.6; color: var(--c6)">值得找時間試，官方來源 1 則。</p>
+      <a href="#s-chat" data-go="chat" style="align-self: flex-start; min-height: 32px; display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--c3); text-decoration: none">追問 Burnish<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
+    </article>
+    <article style="padding: 12px 14px; border: 1px solid var(--c7); border-radius: 12px; display: flex; flex-direction: column; gap: 6px">
+      <div style="display: flex; align-items: center; gap: 8px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.12em; color: var(--c6); border: 1px solid var(--c5); padding: 1px 6px; border-radius: 4px">趨勢</span><span style="font-size: 14px; flex: 1">[連續出現的主題]</span></div>
+      <p style="margin: 0; font-size: 12px; line-height: 1.6; color: var(--c6)">已連續 3 天出現在新聞中。</p>
+    </article>
+  </section>
+
+  <section aria-label="財經與科技" style="margin: 24px 24px 0; display: flex; flex-direction: column">
+    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.24em; color: var(--c9); margin-bottom: 4px">HEADLINES</span>
+    <a href="#" style="display: flex; gap: 12px; align-items: center; min-height: 48px; border-bottom: 1px solid var(--c7); text-decoration: none; color: var(--c2); font-size: 14px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--c9); width: 36px">財經</span><span style="flex: 1">[財經新聞標題一]</span></a>
+    <a href="#" style="display: flex; gap: 12px; align-items: center; min-height: 48px; border-bottom: 1px solid var(--c7); text-decoration: none; color: var(--c2); font-size: 14px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--c9); width: 36px">財經</span><span style="flex: 1">[財經新聞標題二]</span></a>
+    <a href="#" style="display: flex; gap: 12px; align-items: center; min-height: 48px; border-bottom: 1px solid var(--c7); text-decoration: none; color: var(--c2); font-size: 14px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--c9); width: 36px">科技</span><span style="flex: 1">[科技新聞標題]</span></a>
+  </section>
+
+  <div style="flex: 1; min-height: 96px"></div>
+
+  <nav aria-label="主選單" style="position: absolute; left: 19px; bottom: 20px; width: 352px; height: 62px; box-sizing: border-box; padding: 0 8px; border-radius: 34px; background: var(--c13); border: 1px solid var(--c14); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); box-shadow: 0 10px 34px var(--c15), inset 0 1px 0 var(--c16); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; z-index: 5">
+    <a href="#s-main" data-go="main" aria-label="核心" style="justify-self: center; width: 78px; height: 48px; border-radius: 26px; display: flex; align-items: center; justify-content: center; color: var(--c18)">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l7.9 4.6v9.2L12 21.2l-7.9-4.6V7.4z"/><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3.4M12 17.8v3.4"/></svg></a>
+    <a href="#s-brain" data-go="brain" aria-label="大腦" style="justify-self: center; width: 78px; height: 48px; border-radius: 26px; display: flex; align-items: center; justify-content: center; color: var(--c18)">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a href="#s-schedule" data-go="schedule" aria-label="待辦" style="justify-self: center; width: 78px; height: 48px; border-radius: 26px; display: flex; align-items: center; justify-content: center; color: var(--c18)">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5l1.6 1.6L9 5.2M4.5 12.5l1.6 1.6L9 11.2"/><path d="M12.5 7h7M12.5 13h7M5 18.5h14.5"/></svg></a>
+    <a href="#s-briefing" data-go="briefing" aria-label="情報" aria-current="page" style="justify-self: center; width: 78px; height: 48px; border-radius: 26px; display: flex; align-items: center; justify-content: center; color: var(--c3); background: var(--c17)">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12h4l2.2-5.5 4.6 11 2.2-5.5h6"/></svg></a>
+  </nav>
+</div>
+      </div></div>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="no">05</span><span class="name">設定</span><a href="?screen=settings" data-single="settings">單獨開啟 ↗</a></figcaption>
+      <div class="phone-box"><div class="phone screen" id="s-settings">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: var(--c1); color: var(--c2); font-family: 'IBM Plex Sans', 'Noto Sans TC', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="display: flex; align-items: center; gap: 4px; padding: 12px 12px 0">
+    <a href="#s-main" data-go="main" aria-label="返回核心" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--c6)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+    </a>
+    <h1 style="margin: 0; font-size: 20px; font-weight: 600">設定</h1>
+  </header>
+
+  <section style="margin: 16px 16px 0; display: flex; align-items: center; gap: 14px; padding: 14px; border: 1px solid var(--c7); border-radius: 14px">
+    <span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 50%; background: var(--c4); border: 1px solid var(--c5); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 600">B</span>
+    <span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 15px; font-weight: 500">[你的名字]</span><span style="font-size: 12px; color: var(--c6)">已透過 Discord 登入</span></span>
+  </section>
+
+  <section aria-label="連結的服務" style="margin: 22px 16px 0; display: flex; flex-direction: column">
+    <span style="margin: 0 8px 6px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.24em; color: var(--c9)">連結的服務</span>
+    <div style="border: 1px solid var(--c7); border-radius: 14px; overflow: hidden">
+      <a href="#" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 14px; border-bottom: 1px solid var(--c7); text-decoration: none; color: var(--c2)"><span style="flex: 1; font-size: 14px">Discord</span><span style="font-size: 12px; color: var(--c22)">已連結</span></a>
+      <a href="#" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 14px; border-bottom: 1px solid var(--c7); text-decoration: none; color: var(--c2)"><span style="flex: 1; font-size: 14px">Google 行事曆</span><span style="font-size: 12px; color: var(--c22)">已連結</span></a>
+      <a href="#" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 14px; text-decoration: none; color: var(--c2)"><span style="flex: 1; font-size: 14px">台科大信箱</span><span style="font-size: 12px; color: var(--c8)">需要重新登入</span></a>
+    </div>
+  </section>
+
+  <section aria-label="通知" style="margin: 22px 16px 0; display: flex; flex-direction: column">
+    <span style="margin: 0 8px 6px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.24em; color: var(--c9)">通知</span>
+    <div style="border: 1px solid var(--c7); border-radius: 14px; overflow: hidden">
+      <label style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 14px; border-bottom: 1px solid var(--c7); cursor: pointer"><span style="flex: 1; font-size: 14px">提醒推播</span><input type="checkbox" checked style="width: 20px; height: 20px; accent-color: var(--c3)"></label>
+      <label style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 14px; border-bottom: 1px solid var(--c7); cursor: pointer"><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px">每日情報</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--c9)">每天 08:00</span></span><input type="checkbox" checked style="width: 20px; height: 20px; accent-color: var(--c3)"></label>
+      <label style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 14px; cursor: pointer"><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px">信件播報</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--c9)">每天 20:00</span></span><input type="checkbox" style="width: 20px; height: 20px; accent-color: var(--c3)"></label>
+    </div>
+  </section>
+
+  <section aria-label="外觀" style="margin: 22px 16px 0; display: flex; flex-direction: column">
+    <span style="margin: 0 8px 6px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.24em; color: var(--c9)">外觀</span>
+    <div role="group" aria-label="主題" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border: 1px solid var(--c7); border-radius: 14px">
+      <button type="button" aria-pressed="true" style="min-height: 40px; border: 0; border-radius: 10px; background: var(--c4); color: var(--c2); font-family: inherit; font-size: 13px; cursor: pointer">深色</button>
+      <button type="button" aria-pressed="false" style="min-height: 40px; border: 0; border-radius: 10px; background: transparent; color: var(--c6); font-family: inherit; font-size: 13px; cursor: pointer">淺色</button>
+      <button type="button" aria-pressed="false" style="min-height: 40px; border: 0; border-radius: 10px; background: transparent; color: var(--c6); font-family: inherit; font-size: 13px; cursor: pointer">跟隨系統</button>
+    </div>
+  </section>
+
+  <div style="flex: 1"></div>
+
+  <p style="margin: 0 0 28px; text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--c9)">Burnish 0.1 · PWA</p>
+</div>
+      </div></div>
+    </figure>
+    </div>
+  </section>
+  <section class="group" aria-labelledby="g-state">
+    <div class="group-h"><h2 id="g-state">狀態頁</h2><p>空狀態、對話例外、離線、推播被關閉</p></div>
+    <div class="grid">
+    <figure class="shot">
+      <figcaption><span class="no">S1</span><span class="name">空狀態 · 大腦</span><a href="?screen=brain-empty" data-single="brain-empty">單獨開啟 ↗</a></figcaption>
+      <div class="phone-box"><div class="phone screen" id="s-brain-empty">
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: var(--c1); color: var(--c2); font-family: 'IBM Plex Sans', 'Noto Sans TC', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="padding: 24px 24px 0; display: flex; flex-direction: column; gap: 4px">
+    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.24em; color: var(--c9)">MEMORY</span>
+    <h1 style="margin: 0; font-size: 26px; font-weight: 600">大腦</h1>
+  </header>
+
+  <section aria-label="還沒有筆記" style="margin: 28px 24px 0; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+    <div class="core" data-core="empty" aria-hidden="true" style="position: relative; width: 132px; height: 132px; align-self: center"><canvas></canvas></div>
+    <span style="margin-top: 4px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.24em; color: var(--c3)">EMPTY</span>
+    <h2 style="margin: 0; font-size: 22px; font-weight: 600">大腦還是空的</h2>
+    <p style="margin: 0; font-size: 14px; line-height: 1.7; color: var(--c6)">丟給 Burnish 的東西，都會自動分類整理在這裡。先從一件小事開始：</p>
+  </section>
+
+  <section aria-label="開始記錄" style="margin: 20px 16px 0; display: flex; flex-direction: column; gap: 8px">
+    <a href="#s-chat" data-go="chat" style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 14px; border: 1px solid var(--c7); border-radius: 14px; text-decoration: none; color: var(--c2)">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--c3)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px">拍一張照片</span><span style="font-size: 12px; color: var(--c6)">白板、講義、收據都可以</span></span>
+    </a>
+    <a href="#s-chat" data-go="chat" style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 14px; border: 1px solid var(--c7); border-radius: 14px; text-decoration: none; color: var(--c2)">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--c3)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px">貼上一個連結</span><span style="font-size: 12px; color: var(--c6)">Burnish 會讀完並寫下重點</span></span>
+    </a>
+    <a href="#s-chat" data-go="chat" style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 14px; border: 1px solid var(--c7); border-radius: 14px; text-decoration: none; color: var(--c2)">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--c3)" stroke-width="1.6" stroke-linecap="round"><path d="M4 12h2M8 8v8M12 5v14M16 8v8M20 12h-2"/></svg>
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px">說一句想記住的話</span><span style="font-size: 12px; color: var(--c6)">例如「蒂卡波湖可以看星空」</span></span>
+    </a>
+  </section>
+
+  <div style="flex: 1; min-height: 96px"></div>
+
+  <nav aria-label="主選單" style="position: absolute; left: 19px; bottom: 20px; width: 352px; height: 62px; box-sizing: border-box; padding: 0 8px; border-radius: 34px; background: var(--c13); border: 1px solid var(--c14); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); box-shadow: 0 10px 34px var(--c15), inset 0 1px 0 var(--c16); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; z-index: 5">
+    <a href="#s-main" data-go="main" aria-label="核心" style="justify-self: center; width: 78px; height: 48px; border-radius: 26px; display: flex; align-items: center; justify-content: center; color: var(--c18)">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l7.9 4.6v9.2L12 21.2l-7.9-4.6V7.4z"/><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3.4M12 17.8v3.4"/></svg></a>
+    <a href="#s-brain" data-go="brain" aria-label="大腦" aria-current="page" style="justify-self: center; width: 78px; height: 48px; border-radius: 26px; display: flex; align-items: center; justify-content: center; color: var(--c3); background: var(--c17)">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a href="#s-schedule" data-go="schedule" aria-label="待辦" style="justify-self: center; width: 78px; height: 48px; border-radius: 26px; display: flex; align-items: center; justify-content: center; color: var(--c18)">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5l1.6 1.6L9 5.2M4.5 12.5l1.6 1.6L9 11.2"/><path d="M12.5 7h7M12.5 13h7M5 18.5h14.5"/></svg></a>
+    <a href="#s-briefing" data-go="briefing" aria-label="情報" style="justify-self: center; width: 78px; height: 48px; border-radius: 26px; display: flex; align-items: center; justify-content: center; color: var(--c18)">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12h4l2.2-5.5 4.6 11 2.2-5.5h6"/></svg></a>
+  </nav>
+</div>
+      </div></div>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="no">S2</span><span class="name">對話例外</span><a href="?screen=chat-states" data-single="chat-states">單獨開啟 ↗</a></figcaption>
+      <div class="phone-box"><div class="phone screen" id="s-chat-states">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: var(--c1); color: var(--c2); font-family: 'IBM Plex Sans', 'Noto Sans TC', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="display: flex; align-items: center; gap: 8px; padding: 12px 12px 10px; border-bottom: 1px solid var(--c7)">
+    <a href="#s-main" data-go="main" aria-label="收起對話，回到核心" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--c6)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+    </a>
+    <div class="core" data-core="mini" aria-hidden="true" style="position: relative; width: 44px; height: 44px; flex: none"><canvas></canvas></div>
+    <div style="display: flex; flex-direction: column; gap: 3px">
+      <span style="font-size: 15px; font-weight: 600">Burnish</span>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.24em; color: var(--core-accent)" data-core-en>STANDBY</span>
+    </div>
+  </header>
+
+  <main style="flex: 1; padding: 14px 16px 8px; display: flex; flex-direction: column; gap: 12px; overflow: hidden">
+
+    <p style="margin: 0; align-self: flex-end; max-width: 78%; padding: 10px 14px; border-radius: 14px 14px 4px 14px; background: var(--c4); font-size: 14px; line-height: 1.55">那個…上次說的那個</p>
+
+    <div style="display: flex; flex-direction: column; gap: 8px; max-width: 92%">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: var(--c8)">聽不太懂</span>
+      <p style="margin: 0; font-size: 14px; line-height: 1.6">我不確定你想做什麼。要我幫你：</p>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap">
+        <button type="button" style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--c5); background: transparent; color: var(--c2); font-family: inherit; font-size: 12px; cursor: pointer">存成筆記</button>
+        <button type="button" style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--c5); background: transparent; color: var(--c2); font-family: inherit; font-size: 12px; cursor: pointer">設成提醒</button>
+        <button type="button" style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--c5); background: transparent; color: var(--c2); font-family: inherit; font-size: 12px; cursor: pointer">從大腦找</button>
+      </div>
+      <span style="font-size: 12px; color: var(--c9)">或換個說法再說一次</span>
+    </div>
+
+    <p style="margin: 0; align-self: flex-end; max-width: 78%; padding: 10px 14px; border-radius: 14px 14px 4px 14px; background: var(--c4); font-size: 14px; line-height: 1.55">存起來：期中簡報要放系統架構圖</p>
+
+    <div role="alert" style="max-width: 92%; padding: 12px 14px; border: 1px solid var(--c10); border-radius: 12px; background: var(--c11); display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; gap: 10px">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--c10)" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px">沒有存成功</span><span style="font-size: 12px; line-height: 1.6; color: var(--c6)">資料庫暫時連不上，你剛剛說的內容還保留著。</span></span>
+      </div>
+      <div style="display: flex; gap: 8px">
+        <button type="button" style="flex: 1; min-height: 36px; border-radius: 10px; border: 0; background: var(--c3); color: var(--c1); font-family: inherit; font-size: 12px; font-weight: 500; cursor: pointer">重試</button>
+        <button type="button" style="flex: 1; min-height: 36px; border-radius: 10px; border: 1px solid var(--c5); background: transparent; color: var(--c2); font-family: inherit; font-size: 12px; cursor: pointer">複製內容</button>
+      </div>
+    </div>
+
+    <p style="margin: 0; align-self: flex-end; max-width: 78%; padding: 10px 14px; border-radius: 14px 14px 4px 14px; background: var(--c4); font-size: 14px; line-height: 1.55">幫我整理這週學了什麼</p>
+
+    <div aria-live="polite" style="display: flex; align-items: center; gap: 10px">
+      <span aria-hidden="true" style="display: flex; gap: 4px">
+        <span class="bn-dot" style="width: 6px; height: 6px; border-radius: 50%; background: var(--c3)"></span>
+        <span class="bn-dot" style="width: 6px; height: 6px; border-radius: 50%; background: var(--c3); animation-delay: 0.2s"></span>
+        <span class="bn-dot" style="width: 6px; height: 6px; border-radius: 50%; background: var(--c3); animation-delay: 0.4s"></span>
+      </span>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--c6)">正在翻你這週的 12 則筆記…</span>
+    </div>
+  </main>
+
+  <form style="margin: 0 16px 16px; display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 6px 0 6px; border: 1px solid var(--c3); border-radius: 18px; background: var(--c11)">
+    <button type="button" aria-label="拍照或傳圖片" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--c6)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>
+    </button>
+    <label for="chat-states-ask2" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">對 Burnish 說話</label>
+    <input id="chat-states-ask2" type="text" placeholder="繼續問，或丟給它記住…" style="flex: 1; min-width: 0; background: transparent; border: 0; outline: none; color: var(--c2); font-size: 15px; font-family: inherit">
+    <button type="button" aria-label="送出" style="width: 44px; height: 44px; border: 0; border-radius: 14px; background: var(--c3); display: flex; align-items: center; justify-content: center; cursor: pointer">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--c12)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+    </button>
+  </form>
+</div>
+      </div></div>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="no">S3</span><span class="name">離線 · 核心</span><a href="?screen=main-offline" data-single="main-offline">單獨開啟 ↗</a></figcaption>
+      <div class="phone-box"><div class="phone screen" id="s-main-offline">
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: var(--c1); color: var(--c2); font-family: 'IBM Plex Sans', 'Noto Sans TC', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="display: flex; align-items: center; justify-content: space-between; padding: 14px 24px 0">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><g stroke="var(--c3)" stroke-width="1.2" fill="none"><path d="M10 3 L4 10 L10 17 L16 10 Z"/><path d="M4 10 H16 M10 3 V17"/></g><g fill="var(--c3)"><circle cx="10" cy="3" r="2"/><circle cx="4" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/><circle cx="10" cy="17" r="2"/></g></svg>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.24em; color: var(--c2)">BURNISH</span>
+      <span class="bn-blink" style="width: 6px; height: 6px; border-radius: 50%; background: var(--c3)"></span>
+    </div>
+    <a href="#s-settings" data-go="settings" aria-label="設定與帳號" style="width: 44px; height: 44px; margin-right: -8px; display: flex; align-items: center; justify-content: center; text-decoration: none">
+      <span style="width: 32px; height: 32px; border-radius: 50%; background: var(--c4); border: 1px solid var(--c5); color: var(--c2); font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center">B</span>
+    </a>
+  </header>
+
+  <div role="status" style="margin: 8px 16px 0; display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 14px; border: 1px solid var(--c20); border-radius: 12px; background: var(--c21); font-size: 12px; color: var(--c2)">
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--c8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5-2.7M14 10.3A10 10 0 0 1 19 13M2 9.5a15 15 0 0 1 4.2-2.6M10.5 5.1A15 15 0 0 1 22 9.5M12 20h.01"/></svg>
+    <span style="flex: 1">目前離線，顯示的是 08:00 的資料</span>
+    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--c8)">1 則待送出</span>
+  </div>
+
+  <section aria-label="Agent 狀態" style="display: flex; flex-direction: column; align-items: center; padding: 6px 0 0">
+    <div class="core" data-core="hero" style="position: relative; width: 248px; height: 248px"><canvas aria-hidden="true"></canvas></div>
+
+    <div style="margin-top: 6px; display: flex; flex-direction: column; align-items: center; gap: 6px">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.32em; color: var(--core-accent)" data-core-en>STANDBY</span>
+      <span style="font-size: 18px; font-weight: 500; color: var(--c2)" data-core-zh>待命</span>
+    </div>
+
+  </section>
+
+  <section style="padding: 14px 24px 0; display: flex; flex-direction: column; gap: 6px">
+    <h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.01em">早安。</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--c6)">今天我整理好了三件你該知道的事<span class="bn-blink" style="color: var(--c3)">_</span></p>
+  </section>
+
+  <section aria-label="今日摘要" style="margin: 14px 24px 0; border-top: 1px solid var(--c7); display: flex; flex-direction: column">
+    <a href="#s-schedule" data-go="schedule" style="display: flex; align-items: center; justify-content: space-between; min-height: 46px; border-bottom: 1px solid var(--c7); text-decoration: none; color: var(--c2)">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--c8); width: 64px">提醒</span>
+      <span style="flex: 1; font-size: 14px">15:00 交數位系統作業</span>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--c9)">T−6h</span>
+    </a>
+    <a href="#s-briefing" data-go="briefing" style="display: flex; align-items: center; justify-content: space-between; min-height: 46px; border-bottom: 1px solid var(--c7); text-decoration: none; color: var(--c2)">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--c3); width: 64px">盤勢</span>
+      <span style="flex: 1; font-size: 14px">費半隔夜收漲</span>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--c10)">▲ 1.84%</span>
+    </a>
+    <a href="#s-schedule" data-go="schedule" style="display: flex; align-items: center; justify-content: space-between; min-height: 46px; border-bottom: 1px solid var(--c7); text-decoration: none; color: var(--c2)">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--c3); width: 64px">信件</span>
+      <span style="flex: 1; font-size: 14px">3 封待處理，1 封高優先</span>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--c9)">NTUST</span>
+    </a>
+  </section>
+
+  <div style="flex: 1"></div>
+
+  <div role="group" aria-label="快速記錄" style="margin: 0 16px 10px; display: flex; gap: 8px">
+    <button type="button" style="flex: 1; min-height: 40px; display: flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--c7); border-radius: 12px; background: var(--c11); color: var(--c6); font-family: inherit; font-size: 12px; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>拍照</button>
+    <button type="button" style="flex: 1; min-height: 40px; display: flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--c7); border-radius: 12px; background: var(--c11); color: var(--c6); font-family: inherit; font-size: 12px; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>貼上連結</button>
+    <button type="button" style="flex: 1; min-height: 40px; display: flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--c7); border-radius: 12px; background: var(--c11); color: var(--c6); font-family: inherit; font-size: 12px; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 12h2M8 8v8M12 5v14M16 8v8M20 12h-2"/></svg>語音記錄</button>
+  </div>
+
+  <form style="margin: 0 16px 98px; display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 6px 0 16px; border: 1px solid var(--c5); border-radius: 18px; background: var(--c11)">
+    <label for="main-offline-ask" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">對 Burnish 說話</label>
+    <input id="main-offline-ask" type="text" placeholder="離線中，連上網後會自動送出" style="flex: 1; min-width: 0; background: transparent; border: 0; outline: none; color: var(--c2); font-size: 15px; font-family: inherit">
+    <a href="#s-chat" data-go="chat" aria-label="語音輸入" style="width: 44px; height: 44px; border-radius: 14px; background: var(--c3); display: flex; align-items: center; justify-content: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--c12)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+    </a>
+  </form>
+
+  <nav aria-label="主選單" style="position: absolute; left: 19px; bottom: 20px; width: 352px; height: 62px; box-sizing: border-box; padding: 0 8px; border-radius: 34px; background: var(--c13); border: 1px solid var(--c14); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); box-shadow: 0 10px 34px var(--c15), inset 0 1px 0 var(--c16); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; z-index: 5">
+    <a href="#s-main" data-go="main" aria-label="核心" aria-current="page" style="justify-self: center; width: 78px; height: 48px; border-radius: 26px; display: flex; align-items: center; justify-content: center; color: var(--c3); background: var(--c17)">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l7.9 4.6v9.2L12 21.2l-7.9-4.6V7.4z"/><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3.4M12 17.8v3.4"/></svg></a>
+    <a href="#s-brain" data-go="brain" aria-label="大腦" style="justify-self: center; width: 78px; height: 48px; border-radius: 26px; display: flex; align-items: center; justify-content: center; color: var(--c18)">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a href="#s-schedule" data-go="schedule" aria-label="待辦" style="justify-self: center; width: 78px; height: 48px; border-radius: 26px; display: flex; align-items: center; justify-content: center; color: var(--c18)">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5l1.6 1.6L9 5.2M4.5 12.5l1.6 1.6L9 11.2"/><path d="M12.5 7h7M12.5 13h7M5 18.5h14.5"/></svg></a>
+    <a href="#s-briefing" data-go="briefing" aria-label="情報" style="justify-self: center; width: 78px; height: 48px; border-radius: 26px; display: flex; align-items: center; justify-content: center; color: var(--c18)">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12h4l2.2-5.5 4.6 11 2.2-5.5h6"/></svg></a>
+  </nav>
+</div>
+      </div></div>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="no">S4</span><span class="name">推播被關閉 · 待辦</span><a href="?screen=schedule-nopush" data-single="schedule-nopush">單獨開啟 ↗</a></figcaption>
+      <div class="phone-box"><div class="phone screen" id="s-schedule-nopush">
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: var(--c1); color: var(--c2); font-family: 'IBM Plex Sans', 'Noto Sans TC', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="padding: 24px 24px 0; display: flex; flex-direction: column; gap: 4px">
+    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.24em; color: var(--c9)">TO-DO · 10/22 週四</span>
+    <h1 style="margin: 0; font-size: 26px; font-weight: 600">待辦</h1>
+  </header>
+
+  <div role="alert" style="margin: 14px 16px 0; display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--c20); border-radius: 12px; background: var(--c21)">
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--c8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 9.6-4.8M18 11v5l1.5 2H8"/><path d="M10 20a2 2 0 0 0 4 0M3 3l18 18"/></svg>
+    <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px">推播通知已關閉</span><span style="font-size: 12px; color: var(--c6)">提醒時間到時，你不會收到通知</span></span>
+    <a href="#s-settings" data-go="settings" style="min-height: 36px; padding: 0 14px; display: flex; align-items: center; border-radius: 10px; background: var(--c8); color: var(--c12); font-size: 12px; font-weight: 500; text-decoration: none">開啟</a>
+  </div>
+
+  <section aria-label="今天" style="margin: 18px 16px 0; display: flex; flex-direction: column; gap: 8px">
+    <span style="margin-left: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.24em; color: var(--c9)">今天</span>
+
+    <article style="padding: 12px 14px; border: 1px solid var(--c20); border-radius: 12px; background: var(--c21); display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: flex-start; gap: 10px">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--c8); padding-top: 1px">15:00</span>
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px">交數位系統作業</span><span style="font-size: 12px; color: var(--c6)">提醒 · 從對話建立</span></span>
+      </div>
+      <div style="display: flex; gap: 8px">
+        <button type="button" style="flex: 1; min-height: 36px; border-radius: 10px; border: 0; background: var(--c8); color: var(--c12); font-family: inherit; font-size: 12px; font-weight: 500; cursor: pointer">完成</button>
+        <button type="button" style="flex: 1; min-height: 36px; border-radius: 10px; border: 1px solid var(--c20); background: transparent; color: var(--c2); font-family: inherit; font-size: 12px; cursor: pointer">延後 1 小時</button>
+      </div>
+    </article>
+
+    <div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--c7); border-radius: 12px">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--c6)">19:30</span>
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px">演算法讀書會</span><span style="font-size: 12px; color: var(--c6)">圖書館 B1 討論室</span></span>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.12em; color: var(--c3)">行事曆</span>
+    </div>
+  </section>
+
+  <section aria-label="需要處理的信件" style="margin: 20px 16px 0; display: flex; flex-direction: column; gap: 8px">
+    <div style="margin: 0 8px; display: flex; justify-content: space-between"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.24em; color: var(--c9)">需要處理的信件</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--c9)">NTUST</span></div>
+    <article style="padding: 12px 14px; border: 1px solid var(--c7); border-radius: 12px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; gap: 10px">
+        <span style="width: 3px; align-self: stretch; background: var(--c10); border-radius: 2px"></span>
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.12em; color: var(--c10)">高優先 · 需要回覆</span><span style="font-size: 14px">[信件主旨]</span><span style="font-size: 12px; color: var(--c6)">[寄件單位]</span></span>
+      </div>
+      <div style="display: flex; gap: 8px">
+        <button type="button" style="flex: 1; min-height: 36px; border-radius: 10px; border: 1px solid var(--c5); background: transparent; color: var(--c2); font-family: inherit; font-size: 12px; cursor: pointer">已處理</button>
+        <button type="button" style="flex: 1; min-height: 36px; border-radius: 10px; border: 1px solid var(--c5); background: transparent; color: var(--c2); font-family: inherit; font-size: 12px; cursor: pointer">開啟原信</button>
+      </div>
+    </article>
+    <article style="padding: 12px 14px; border: 1px solid var(--c7); border-radius: 12px; display: flex; gap: 10px; align-items: center">
+      <span style="width: 3px; align-self: stretch; background: var(--c8); border-radius: 2px"></span>
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.12em; color: var(--c8)">期限 10/25</span><span style="font-size: 14px">[信件主旨]</span></span>
+      <button type="button" style="min-height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--c5); background: transparent; color: var(--c2); font-family: inherit; font-size: 12px; cursor: pointer">加入提醒</button>
+    </article>
+  </section>
+
+
+  <div style="flex: 1; min-height: 16px"></div>
+
+  <a href="#s-chat" data-go="chat" style="margin: 0 16px 98px; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 10px; border: 1px dashed var(--c5); border-radius: 14px; text-decoration: none; color: var(--c6); font-size: 14px">
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 12h2M8 8v8M12 5v14M16 8v8M20 12h-2"/></svg>
+    用說的新增提醒
+  </a>
+
+  <nav aria-label="主選單" style="position: absolute; left: 19px; bottom: 20px; width: 352px; height: 62px; box-sizing: border-box; padding: 0 8px; border-radius: 34px; background: var(--c13); border: 1px solid var(--c14); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); box-shadow: 0 10px 34px var(--c15), inset 0 1px 0 var(--c16); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; z-index: 5">
+    <a href="#s-main" data-go="main" aria-label="核心" style="justify-self: center; width: 78px; height: 48px; border-radius: 26px; display: flex; align-items: center; justify-content: center; color: var(--c18)">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l7.9 4.6v9.2L12 21.2l-7.9-4.6V7.4z"/><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3.4M12 17.8v3.4"/></svg></a>
+    <a href="#s-brain" data-go="brain" aria-label="大腦" style="justify-self: center; width: 78px; height: 48px; border-radius: 26px; display: flex; align-items: center; justify-content: center; color: var(--c18)">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+    <a href="#s-schedule" data-go="schedule" aria-label="待辦" aria-current="page" style="justify-self: center; width: 78px; height: 48px; border-radius: 26px; display: flex; align-items: center; justify-content: center; color: var(--c3); background: var(--c17)">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5l1.6 1.6L9 5.2M4.5 12.5l1.6 1.6L9 11.2"/><path d="M12.5 7h7M12.5 13h7M5 18.5h14.5"/></svg></a>
+    <a href="#s-briefing" data-go="briefing" aria-label="情報" style="justify-self: center; width: 78px; height: 48px; border-radius: 26px; display: flex; align-items: center; justify-content: center; color: var(--c18)">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12h4l2.2-5.5 4.6 11 2.2-5.5h6"/></svg></a>
+  </nav>
+</div>
+      </div></div>
+    </figure>
+    </div>
+  </section>
+  <p class="note">簡報用：在網址加上 <code>?screen=畫面代號</code> 只顯示一支手機，<code>&amp;theme=light</code> 指定淺色，<code>&amp;bare=1</code> 拿掉外框並對齊左上角（瀏覽器視窗設成 390 × 844 截圖即為原尺寸）。畫面代號：<span id="ids"></span>。3D 本體用 Three.js r184（固定版本），所有手機共用一個 WebGL 繪圖環境，捲出視窗的畫面會暫停渲染。</p>
+</div>
+
+<script type="module">
+import { mountCore, setTheme as setCoreTheme, setReducedMotion, isReduced, STATES } from './core3d.js';
+
+const SCREENS = [{"id": "main", "no": "01", "title": "核心 · 待命"}, {"id": "chat", "no": "01b", "title": "核心 · 對話中"}, {"id": "brain", "no": "02", "title": "大腦"}, {"id": "note", "no": "02b", "title": "筆記詳情"}, {"id": "schedule", "no": "03", "title": "待辦"}, {"id": "briefing", "no": "04", "title": "每日情報"}, {"id": "settings", "no": "05", "title": "設定"}, {"id": "brain-empty", "no": "S1", "title": "空狀態 · 大腦"}, {"id": "chat-states", "no": "S2", "title": "對話例外"}, {"id": "main-offline", "no": "S3", "title": "離線 · 核心"}, {"id": "schedule-nopush", "no": "S4", "title": "推播被關閉 · 待辦"}];
+const root = document.documentElement;
+const params = new URLSearchParams(location.search);
+const single = params.get('screen');
+const sysLight = matchMedia('(prefers-color-scheme: light)').matches;
+let theme = params.get('theme') || (sysLight ? 'light' : 'dark');
+
+document.getElementById('ids').textContent = SCREENS.map(s => s.id).join('、');
+
+/* ---------- 主題 ---------- */
+function setTheme(t) {
+  theme = t;
+  root.dataset.theme = t;
+  setCoreTheme(t);
+  document.querySelectorAll('[data-theme-btn]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeBtn === t)));
+}
+document.querySelectorAll('[data-theme-btn]').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.themeBtn)));
+const rm = document.getElementById('rmToggle');
+rm.addEventListener('change', () => { setReducedMotion(rm.checked); root.classList.toggle('rm', rm.checked); });
+
+/* ---------- 3D 本體 ---------- */
+// 對話標題列的迷你本體：聽、想、說三種狀態
+const MINI = { standby: ['LISTENING', '聆聽'], thinking: ['THINKING', '思考'], briefing: ['SPEAKING', '回應'] };
+document.querySelectorAll('[data-core]').forEach(el => {
+  const screen = el.closest('.screen'), kind = el.dataset.core, offline = !!el.closest('#s-main-offline');
+  const en = screen.querySelector('[data-core-en]'), zh = screen.querySelector('[data-core-zh]');
+  const label = (k) => {
+    screen.dataset.coreState = k;
+    if (offline) { en.textContent = 'OFFLINE'; if (zh) zh.textContent = '離線待命'; return; }
+    const [e, z] = kind === 'mini' ? MINI[k] : [STATES[k].en, STATES[k].zh];
+    if (en) en.textContent = e;
+    if (zh) zh.textContent = z;
+  };
+  if (kind === 'hero') mountCore(el, offline ? { state: 'standby', density: 0.3, speed: 0.5, draggable: true, onState: label } : { draggable: true, onState: label });
+  else if (kind === 'mini') mountCore(el, { order: ['standby', 'thinking', 'briefing'], density: 0.75, boost: 2.4, onState: label });
+  else mountCore(el, { state: 'standby', density: 0.28, speed: 0.6, boost: 1.6, onState: label });
+});
+
+/* ---------- 畫面內導覽 ---------- */
+document.querySelectorAll('.screen form').forEach(f => f.addEventListener('submit', e => e.preventDefault()));
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[data-go]'); if (!a) return;
+  e.preventDefault();
+  const id = a.dataset.go;
+  if (single) {
+    const p = new URLSearchParams(location.search); p.set('screen', id); p.set('theme', theme);
+    location.search = p.toString();
+    return;
+  }
+  const phone = document.getElementById('s-' + id);
+  phone.closest('.shot').scrollIntoView({ behavior: isReduced() ? 'auto' : 'smooth', block: 'center', inline: 'center' });
+  phone.classList.add('flash'); setTimeout(() => phone.classList.remove('flash'), 900);
+});
+
+/* ---------- 單一畫面模式與縮放 ---------- */
+if (single && document.getElementById('s-' + single)) {
+  document.body.classList.add('single');
+  if (params.get('bare') === '1') document.body.classList.add('bare');
+  document.getElementById('s-' + single).closest('.shot').classList.add('on');
+  document.title = SCREENS.find(s => s.id === single).title + ' · 第二大腦';
+}
+function fit() {
+  const avail = document.querySelector('.wrap').clientWidth - (document.body.classList.contains('bare') ? 0 : 32);
+  const k = Math.min(1, avail / 408);
+  root.style.setProperty('--k', document.body.classList.contains('bare') ? 1 : k.toFixed(3));
+}
+new ResizeObserver(fit).observe(document.querySelector('.wrap'));
+setTheme(theme);
+fit();
+</script>
+</body>
+</html>

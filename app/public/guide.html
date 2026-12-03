@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Second Brain 組員測試</title>
+<link rel="icon" type="image/png" href="/icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0c0e; --surface: #111417; --line: #232a30; --line-strong: #2f3840;
+  --text: #e6ebee; --muted: #9aa5ad; --faint: #7c8790; --accent: #aec8ff; --accent-ink: #0a0c0e;
+  --accent-soft: rgba(174, 200, 255, 0.12); --ok: #4fc48a; --ok-soft: rgba(79, 196, 138, 0.14);
+  --bad: #f0645a; --bad-soft: rgba(240, 100, 90, 0.14); --warn: #f0b25a;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f3f5f8; --surface: #ffffff; --line: #dce2ea; --line-strong: #c5ced8;
+    --text: #0f1720; --muted: #4e5a66; --faint: #66727e; --accent: #3a68d4; --accent-ink: #ffffff;
+    --accent-soft: rgba(58, 104, 212, 0.1); --ok: #1e8a57; --ok-soft: rgba(30, 138, 87, 0.12);
+    --bad: #d2382c; --bad-soft: rgba(210, 56, 44, 0.1); --warn: #b86e00;
+    color-scheme: light;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: 'IBM Plex Sans', 'Noto Sans TC', system-ui, sans-serif; font-size: 15px; line-height: 1.65; }
+main { max-width: 640px; margin: 0 auto; padding: calc(28px + env(safe-area-inset-top)) 16px calc(120px + env(safe-area-inset-bottom)); }
+.eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.24em; color: var(--faint); text-transform: uppercase; }
+h1 { margin: 6px 0 10px; font-size: 28px; font-weight: 600; line-height: 1.3; }
+h2 { margin: 40px 0 12px; font-size: 19px; font-weight: 600; }
+.lead { margin: 0; color: var(--muted); }
+.card { margin-top: 12px; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.card p { margin: 0; }
+ol, ul { margin: 8px 0 0; padding-left: 22px; }
+li + li { margin-top: 4px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field + .field { margin-top: 12px; }
+label.field span { font-size: 13px; color: var(--muted); }
+input[type=text], textarea { width: 100%; padding: 11px 12px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--bg); color: var(--text); font: inherit; font-size: 16px; }
+textarea { min-height: 72px; resize: vertical; }
+input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+.steps-setup li { padding-left: 2px; }
+.tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; border: 1px solid var(--line-strong); color: var(--muted); }
+.test { margin-top: 12px; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); transition: border-color .2s; }
+.test[data-result=pass] { border-color: var(--ok); }
+.test[data-result=fail] { border-color: var(--bad); }
+.test-head { display: flex; align-items: baseline; gap: 10px; }
+.test-head h3 { margin: 0; font-size: 16px; font-weight: 600; }
+.test ol { color: var(--text); }
+.expect { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--accent-soft); font-size: 14px; }
+.expect b { color: var(--accent); font-weight: 600; }
+.hint { margin-top: 8px; font-size: 13px; color: var(--warn); }
+.result { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 14px; }
+.result button { min-height: 44px; border: 1px solid var(--line-strong); border-radius: 12px; background: transparent; color: var(--muted); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+.result button[aria-pressed=true][data-v=pass] { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.result button[aria-pressed=true][data-v=fail] { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.result button[aria-pressed=true][data-v=skip] { background: var(--line); color: var(--text); }
+.note { margin-top: 10px; display: none; }
+.test[data-result=fail] .note, .test[data-result=skip] .note { display: block; }
+.limits li { color: var(--muted); }
+.limits b { color: var(--text); font-weight: 500; }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-top: 1px solid var(--line); }
+.bar-inner { max-width: 640px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+.progress { flex: 1; min-width: 0; }
+.progress-text { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted); }
+.track { margin-top: 6px; height: 4px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.fill { height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+.copy { min-height: 46px; padding: 0 18px; border: 0; border-radius: 14px; background: var(--accent); color: var(--accent-ink); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.toast { position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); transform: translateX(-50%); padding: 10px 16px; border-radius: 12px; background: var(--text); color: var(--bg); font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.toast.show { opacity: 1; }
+.reset { margin-top: 16px; padding: 0; border: 0; background: none; color: var(--faint); font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; }
+a { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Second Brain · 組員測試</div>
+  <h1>測試說明與回報</h1>
+  <p class="lead">照順序做下面 9 項測試，每一項按「通過」「不通過」或「跳過」。不通過時寫下發生什麼事，最後按右下角「複製回報」貼到群組，有問題的畫面請附截圖。進度會存在這支手機上，中途關掉也不會不見。</p>
+
+  <section class="card" aria-label="測試者資料">
+    <label class="field"><span>你的名字</span><input type="text" id="tester" autocomplete="name"></label>
+    <label class="field"><span>iPhone 型號與 iOS 版本（設定 › 一般 › 關於本機）</span><input type="text" id="device" placeholder="例：iPhone 14、iOS 18.1"></label>
+  </section>
+
+  <h2>開始之前</h2>
+  <div class="card">
+    <ol class="steps-setup">
+      <li>把你要用的 <b>Google 帳號信箱</b>給開發者，加入名單後才能登入。</li>
+      <li>需要 iOS 16.4 以上，通知功能才會動。</li>
+      <li>只能用 <b>Google 登入</b>。登入頁的電子郵件、Apple、Discord、「註冊帳號」目前只是畫面，按了不會有反應，不算錯誤。</li>
+      <li>一定要用 <b>Safari</b> 打開網址，其他瀏覽器無法加入主畫面。</li>
+    </ol>
+  </div>
+
+  <div id="tests"></div>
+
+  <h2>意見回饋</h2>
+  <div class="card">
+    <p style="color:var(--muted)">測完之後隨意用用看，想到什麼就寫，沒有就留空。有截圖更好，貼到群組時一起附上。</p>
+    <label class="field" style="margin-top:12px"><span>畫面哪裡不好看</span><textarea id="ui" placeholder="例：設定頁的按鈕顏色太淡、字太小"></textarea></label>
+    <label class="field"><span>哪裡用起來不順</span><textarea id="ux" placeholder="例：找不到在哪裡刪除筆記"></textarea></label>
+    <label class="field"><span>其他問題或 bug</span><textarea id="bug" placeholder="例：在大腦頁往下滑時畫面會閃一下"></textarea></label>
+  </div>
+
+  <h2>已知限制（不用回報）</h2>
+  <div class="card">
+    <ul class="limits">
+      <li><b>每人每天最多 50 則對話</b>，超過要等隔天。</li>
+      <li><b>App 的提醒只會推播到手機</b>，不會傳到 Discord。</li>
+      <li><b>通知只有從主畫面打開的 App 收得到</b>，用 Safari 分頁開不會有通知。</li>
+      <li>通知有時會晚 1 分鐘左右。</li>
+      <li>連結行事曆時會出現「<b>Google 尚未驗證這個應用程式</b>」，這是正常的；App 只會讀取行事曆，不會修改。</li>
+      <li>核心頁的<b>信件摘要只有開發者本人看得到</b>，你看不到是正常的。</li>
+      <li>筆記、照片和連結內容會交給 Google Gemini 整理，請不要上傳私密資料。</li>
+    </ul>
+  </div>
+
+  <button type="button" class="reset" id="reset">清除這支手機上的測試紀錄</button>
+</main>
+
+<div class="bar">
+  <div class="bar-inner">
+    <div class="progress">
+      <div class="progress-text" id="progressText">0 / 0 完成</div>
+      <div class="track"><div class="fill" id="fill"></div></div>
+    </div>
+    <button type="button" class="copy" id="copy">複製回報</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const SECTIONS = [
+  { title: '測試項目', tests: [
+    { id: 'T1', name: '加到主畫面', steps: ['用 iPhone 的 Safari 打開 second-brain-tw.vercel.app', '點下方「分享」→「加入主畫面」→「新增」', '從主畫面點開 Second Brain'], expect: 'App 全螢幕打開，上方沒有 Safari 網址列，圖示和名稱正確。' },
+    { id: 'T2', name: 'Google 登入', steps: ['在 App 點 Google 按鈕，選你的 Google 帳號', '登入後把 App 完全關掉（從多工畫面往上滑），再從主畫面打開'], expect: '進入核心頁，不會卡在空白頁或跳到 Safari；重開後不用再登入。' },
+    { id: 'T3', name: '開啟通知', steps: ['第一次登入後，畫面下方會出現「開啟提醒通知」', '按「開啟通知」，在 iPhone 跳出的視窗按「允許」', '如果剛才按了「稍後再說」，到待辦頁點「開啟通知」也可以'], expect: '設定頁的「裝置通知」顯示「已開啟」。' },
+    { id: 'T4', name: '記筆記並問它', steps: ['在核心頁輸入框打「OS 期中考考第 3 到 7 章」，送出', '到「大腦」頁看有沒有這則筆記', '回到核心頁問「OS 期中考考哪幾章？」'], expect: '大腦頁最上面出現這則筆記；回答第 3 到 7 章，內容來自你剛剛記的筆記。' },
+    { id: 'T5', name: '拍照記筆記', steps: ['點輸入框左邊的「＋」→「相機」，拍一張白板或講義', '送出', '到大腦頁點開這則筆記'], expect: '筆記有 AI 整理的重點，點得開原圖而且看得清楚。' },
+    { id: 'T6', name: '收到提醒', steps: ['在對話說「3 分鐘後提醒我測試推播」', '把 App 關掉，手機鎖定'], expect: '3 分鐘內（最多晚 1 分鐘）鎖定畫面出現通知；點通知會打開 App 的待辦頁。' },
+    { id: 'T7', name: '資料互相看不到', steps: ['和另一位組員各記一則內容很特別的筆記（例如「我的暗號是藍色企鵝」）', '用問題搜尋對方的內容（例如「我的暗號是什麼？」）'], expect: '搜不到對方的筆記。', hint: '需要兩個人一起做。' },
+    { id: 'T8', name: '核心頁摘要', steps: ['打開核心頁，看「今日摘要」'], expect: '看得到今天的提醒和盤勢；看不到信件那一行。' },
+    { id: 'T9', name: '連結 Google 行事曆', steps: ['先在自己的 Google 日曆新增一個今天的行程', '設定 → Google 行事曆 →「連結」', '出現「Google 尚未驗證這個應用程式」時，點「進階」→「前往」→ 允許', '到待辦頁看行事曆區塊', '回到設定按「取消連結」，再到待辦頁'], expect: '連結後待辦頁出現你剛新增的行程；取消連結後行事曆區塊消失。' },
+  ]},
+];
+
+const KEY = 'sb-guide-v2';
+let state = { results: {}, notes: {}, tester: '', device: '', ui: '', ux: '', bug: '' };
+try { state = { ...state, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
+
+const all = SECTIONS.flatMap(s => s.tests);
+const el = (tag, props = {}, children = []) => {
+  const node = Object.assign(document.createElement(tag), props);
+  for (const child of [].concat(children)) node.append(child);
+  return node;
+};
+
+const root = document.getElementById('tests');
+for (const section of SECTIONS) {
+  root.append(el('h2', { textContent: section.title }));
+  for (const t of section.tests) {
+    const card = el('article', { className: 'test' });
+    card.dataset.result = state.results[t.id] || '';
+    card.append(el('div', { className: 'test-head' }, [el('span', { className: 'tag', textContent: t.id }), el('h3', { textContent: t.name })]));
+    card.append(el('ol', {}, t.steps.map(s => el('li', { textContent: s }))));
+    const expect = el('div', { className: 'expect' }, [el('b', { textContent: '預期　' }), t.expect]);
+    card.append(expect);
+    if (t.hint) card.append(el('p', { className: 'hint', textContent: t.hint }));
+    const group = el('div', { className: 'result', role: 'group' });
+    group.setAttribute('aria-label', `${t.id} 結果`);
+    const note = el('textarea', { className: 'note', placeholder: '發生什麼事？（不通過或跳過的原因）', value: state.notes[t.id] || '' });
+    note.addEventListener('input', () => { state.notes[t.id] = note.value; save(); });
+    for (const [v, label] of [['pass', '通過'], ['fail', '不通過'], ['skip', '跳過']]) {
+      const b = el('button', { type: 'button', textContent: label });
+      b.dataset.v = v;
+      b.setAttribute('aria-pressed', String(state.results[t.id] === v));
+      b.addEventListener('click', () => {
+        const next = state.results[t.id] === v ? '' : v;
+        if (next) state.results[t.id] = next; else delete state.results[t.id];
+        card.dataset.result = next;
+        group.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === next)));
+        save(); progress();
+        if (next === 'fail') note.focus();
+      });
+      group.append(b);
+    }
+    card.append(group, note);
+    root.append(card);
+  }
+}
+
+for (const id of ['tester', 'device', 'ui', 'ux', 'bug']) {
+  const input = document.getElementById(id);
+  input.value = state[id] || '';
+  input.addEventListener('input', () => { state[id] = input.value; save(); });
+}
+
+function progress() {
+  const done = all.filter(t => state.results[t.id]).length;
+  document.getElementById('progressText').textContent = `${done} / ${all.length} 完成`;
+  document.getElementById('fill').style.width = `${(done / all.length) * 100}%`;
+}
+progress();
+
+function report() {
+  const count = v => all.filter(t => state.results[t.id] === v).length;
+  const lines = ['【Second Brain 測試回報】', `測試者：${state.tester || '（未填）'}`, `裝置：${state.device || '（未填）'}`,
+    `通過 ${count('pass')}／不通過 ${count('fail')}／跳過 ${count('skip')}／未測 ${all.length - count('pass') - count('fail') - count('skip')}`];
+  const listed = v => all.filter(t => state.results[t.id] === v).map(t => `- ${t.id} ${t.name}${state.notes[t.id] ? `：${state.notes[t.id].trim()}` : ''}`);
+  if (count('fail')) lines.push('', '不通過：', ...listed('fail'));
+  if (count('skip')) lines.push('', '跳過：', ...listed('skip'));
+  const untested = all.filter(t => !state.results[t.id]).map(t => t.id);
+  if (untested.length) lines.push('', `未測：${untested.join('、')}`);
+  for (const [id, label] of [['ui', '畫面不好看的地方'], ['ux', '使用體驗不好的地方'], ['bug', '其他問題或 bug']]) if (state[id].trim()) lines.push('', `${label}：`, state[id].trim());
+  return lines.join('\n');
+}
+
+const toast = text => {
+  const t = document.getElementById('toast');
+  t.textContent = text; t.classList.add('show');
+  clearTimeout(toast.timer); toast.timer = setTimeout(() => t.classList.remove('show'), 2200);
+};
+
+document.getElementById('copy').addEventListener('click', async () => {
+  const text = report();
+  try { await navigator.clipboard.writeText(text); toast('已複製，貼到群組就完成了'); }
+  catch {
+    const area = el('textarea', { value: text });
+    area.style.position = 'fixed'; area.style.opacity = '0';
+    document.body.append(area); area.select();
+    const ok = document.execCommand('copy'); area.remove();
+    toast(ok ? '已複製，貼到群組就完成了' : '複製失敗，請截圖這一頁回報');
+  }
+});
+
+document.getElementById('reset').addEventListener('click', () => {
+  if (!confirm('確定清除這支手機上的所有測試紀錄？')) return;
+  try { localStorage.removeItem(KEY); } catch {}
+  location.reload();
+});
+</script>
+</body>
+</html>

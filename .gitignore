@@ -1,0 +1,25 @@
+node_modules/
+.env
+*.db
+logs/
+# Firebase service account 金鑰（絕對不能推上 GitHub）
+*firebase-adminsdk*.json
+*serviceAccount*.json
+
+# Google OAuth credentials
+credentials.json
+token.json
+
+# Claude Code 本機設定（不進 git）
+.claude/settings.local.json
+
+# Firestore 本機備份（含個人資料，不進 git）
+backups/
+
+# Second Brain App
+app/node_modules/
+app/dist/
+
+# 本機暫存
+tmp/
+firestore-debug.log
